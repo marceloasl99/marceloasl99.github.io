@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Marcelo Lopes — Open Source Projects in IT/OT, AI and Automation</title>
-<meta name="description" content="Portfolio of Marcelo Lopes: production engineer with 15+ years in industrial automation, IT/OT networks and local AI. 48 open-source projects in PowerShell, Python, JavaScript and web tools.">
-<meta name="keywords" content="IT/OT, industrial automation, open source, PowerShell, Python, JavaScript, local AI, LLM, RAG, GitHub Pages, marceloasl99">
+<title>Marcelo Lopes — Tech Lover · IT/OT, Generative AI & Open Source</title>
+<meta name="description" content="Marcelo Lopes — tech lover with 30+ years in IT: industrial automation, IT/OT networks, generative AI and 48 open-source projects in PowerShell, Python, JavaScript and web tools.">
+<meta name="keywords" content="IT/OT, industrial automation, generative AI, LLM, RAG, open source, PowerShell, Python, JavaScript, tech, marceloasl99">
 <meta name="author" content="Marcelo Lopes">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://marceloasl99.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Marcelo Lopes — Open Source Projects">
-<meta property="og:description" content="Practical tools for industrial networks, local AI and automation — open source.">
+<meta property="og:title" content="Marcelo Lopes — Tech Lover & Open Source">
+<meta property="og:description" content="30+ years in IT — industrial automation, IT/OT networks, generative AI and open-source tools.">
 <meta property="og:url" content="https://marceloasl99.github.io/">
 <meta property="og:image" content="https://avatars.githubusercontent.com/u/142447952?v=4">
 <meta property="og:locale" content="en_US">
@@ -35,6 +35,7 @@ body {
   background:var(--bg); color:var(--text);
   font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   line-height:1.65; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
 }
 body::before {
   content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
@@ -43,24 +44,50 @@ body::before {
     radial-gradient(500px 280px at 85% 0%, rgba(188,140,255,.10), transparent 60%),
     radial-gradient(700px 400px at 50% 110%, rgba(63,185,80,.07), transparent 60%);
 }
-.wrap { max-width:1120px; margin:0 auto; padding:0 22px; }
+/* orbs animados */
+.orb { position:fixed; border-radius:50%; filter:blur(90px); opacity:.16; z-index:-1; pointer-events:none; }
+.orb.o1 { width:420px; height:420px; background:#1f6feb; top:-120px; left:-100px; animation:drift1 22s ease-in-out infinite alternate; }
+.orb.o2 { width:380px; height:380px; background:#8957e5; top:30%; right:-140px; animation:drift2 26s ease-in-out infinite alternate; }
+.orb.o3 { width:340px; height:340px; background:#238636; bottom:-140px; left:30%; animation:drift1 30s ease-in-out infinite alternate-reverse; }
+@keyframes drift1 { from { transform:translate(0,0) scale(1); } to { transform:translate(70px,50px) scale(1.12); } }
+@keyframes drift2 { from { transform:translate(0,0) scale(1); } to { transform:translate(-60px,80px) scale(.92); } }
+
+/* scroll progress */
+#progress { position:fixed; top:0; left:0; height:3px; width:0%; z-index:100; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .1s linear; }
+
+.wrap { max-width:1120px; margin:0 auto; padding:0 22px; position:relative; }
 h1,h2,h3 { font-family:'Space Grotesk',sans-serif; letter-spacing:-.02em; }
 a { color:var(--accent); }
 
-header.hero { padding:88px 0 56px; text-align:center; }
-.avatar { width:104px; height:104px; border-radius:50%; border:3px solid var(--border); box-shadow:0 0 0 4px rgba(88,166,255,.15), 0 8px 30px rgba(0,0,0,.5); margin-bottom:24px; }
-h1 { font-size:clamp(2rem,5vw,3rem); font-weight:700; }
-h1 .grad { background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
-.tagline { color:var(--muted); font-size:1.12rem; max-width:640px; margin:16px auto 0; }
-.stats { display:flex; justify-content:center; gap:36px; margin-top:30px; flex-wrap:wrap; }
+/* hero */
+header.hero { padding:96px 0 48px; text-align:center; }
+.avatar-wrap { position:relative; display:inline-block; margin-bottom:26px; }
+.avatar-wrap::before { content:""; position:absolute; inset:-14px; border-radius:50%; background:conic-gradient(from 0deg,var(--accent),var(--accent2),var(--green),var(--accent)); animation:spin 6s linear infinite; opacity:.7; }
+.avatar-wrap::after { content:""; position:absolute; inset:-8px; border-radius:50%; background:var(--bg); }
+.avatar { position:relative; width:104px; height:104px; border-radius:50%; border:3px solid var(--border); display:block; }
+@keyframes spin { to { transform:rotate(360deg); } }
+h1 { font-size:clamp(2.1rem,5.5vw,3.2rem); font-weight:700; }
+h1 .grad { background:linear-gradient(90deg,var(--accent),var(--accent2),var(--green),var(--accent)); background-size:300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:gradmove 8s linear infinite; }
+@keyframes gradmove { to { background-position:300% 0; } }
+.tagline { color:var(--muted); font-size:1.13rem; max-width:680px; margin:18px auto 0; }
+.stats { display:flex; justify-content:center; gap:40px; margin-top:34px; flex-wrap:wrap; }
 .stat { text-align:center; }
-.stat b { display:block; font-family:'Space Grotesk'; font-size:1.6rem; }
-.stat span { font-size:.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
-.cta { margin-top:30px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
-.cta a { text-decoration:none; padding:11px 24px; border-radius:999px; font-weight:500; font-size:.92rem; transition:.2s; border:1px solid var(--border); color:var(--text); background:var(--card); }
-.cta a:hover { border-color:var(--accent); transform:translateY(-2px); }
+.stat b { display:block; font-family:'Space Grotesk'; font-size:1.7rem; background:linear-gradient(180deg,var(--text),var(--accent)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.stat span { font-size:.78rem; color:var(--muted); text-transform:uppercase; letter-spacing:.09em; }
+.cta { margin-top:32px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
+.cta a { text-decoration:none; padding:11px 26px; border-radius:999px; font-weight:500; font-size:.92rem; transition:.25s; border:1px solid var(--border); color:var(--text); background:var(--card); }
+.cta a:hover { border-color:var(--accent); transform:translateY(-2px); box-shadow:0 8px 24px rgba(88,166,255,.15); }
 .cta a.primary { background:linear-gradient(135deg,#1f6feb,#388bfd); border-color:transparent; color:#fff; }
 
+/* ticker */
+.ticker { border-top:1px solid var(--border); border-bottom:1px solid var(--border); overflow:hidden; padding:14px 0; margin:10px 0 0; background:rgba(17,22,31,.5); }
+.ticker-track { display:flex; gap:34px; width:max-content; animation:tick 40s linear infinite; }
+.ticker:hover .ticker-track { animation-play-state:paused; }
+.ticker span { font-family:'Space Grotesk'; font-size:.85rem; color:var(--muted); white-space:nowrap; letter-spacing:.06em; text-transform:uppercase; }
+.ticker i { color:var(--accent2); font-style:normal; }
+@keyframes tick { to { transform:translateX(-50%); } }
+
+/* nav */
 nav { position:sticky; top:0; z-index:50; background:rgba(10,14,20,.78); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
 nav ul { display:flex; gap:6px; list-style:none; overflow-x:auto; padding:4px 0; }
 nav a { display:block; padding:9px 16px; color:var(--muted); text-decoration:none; font-size:.88rem; font-weight:500; white-space:nowrap; border-radius:8px; transition:.2s; }
@@ -68,8 +95,8 @@ nav a:hover { color:var(--text); background:var(--card); }
 nav a.feat-link { color:var(--accent2); }
 
 main { padding:20px 0 30px; }
-section { margin:52px 0; }
-.sec-head { display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:24px; border-bottom:1px solid var(--border); padding-bottom:14px; }
+section { margin:56px 0; }
+.sec-head { display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:26px; border-bottom:1px solid var(--border); padding-bottom:14px; }
 .sec-head h2 { font-size:1.55rem; }
 .sec-head h2 .num { color:var(--accent); font-size:.9rem; font-weight:600; margin-right:8px; font-family:'Inter'; }
 .sec-head p { color:var(--muted); font-size:.95rem; flex:1; min-width:220px; }
@@ -84,12 +111,18 @@ section { margin:52px 0; }
 
 .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:18px; }
 .card {
+  position:relative; overflow:hidden;
   background:linear-gradient(180deg,var(--card-h),var(--card));
   border:1px solid var(--border); border-radius:var(--radius);
   padding:20px 22px; display:flex; flex-direction:column; gap:9px;
   transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
+.card::before {
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .3s;
+  background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%), rgba(88,166,255,.09), transparent 65%);
+}
 .card:hover { transform:translateY(-4px); border-color:#388bfd; box-shadow:0 12px 32px rgba(0,0,0,.45), 0 0 0 1px rgba(88,166,255,.15); }
+.card:hover::before { opacity:1; }
 .card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
 .card h3 { font-size:1.02rem; padding-top:2px; }
 .card h3 a { color:var(--text); text-decoration:none; }
@@ -108,23 +141,39 @@ section { margin:52px 0; }
 .reveal.visible { opacity:1; transform:none; }
 @media (prefers-reduced-motion:reduce) {
   .reveal { opacity:1; transform:none; transition:none; }
+  .orb,.ticker-track,h1 .grad { animation:none; }
   html { scroll-behavior:auto; }
 }
 @media (max-width:560px) { .stats { gap:22px; } .card-top { flex-direction:column; } .badges { flex-direction:row; } }
 
-footer.site { border-top:1px solid var(--border); margin-top:70px; padding:30px 0 50px; color:var(--muted); font-size:.85rem; text-align:center; }
+/* footer */
+footer.site { border-top:1px solid var(--border); margin-top:80px; background:linear-gradient(180deg,transparent,rgba(88,166,255,.04)); }
+.foot-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:32px; padding:44px 0 30px; }
+.foot-grid h4 { font-family:'Space Grotesk'; font-size:.95rem; margin-bottom:14px; color:var(--text); }
+.foot-grid p, .foot-grid li { color:var(--muted); font-size:.88rem; list-style:none; }
+.foot-grid ul { display:flex; flex-direction:column; gap:8px; }
+.foot-grid a { color:var(--muted); text-decoration:none; }
+.foot-grid a:hover { color:var(--accent); }
+.loc-item { display:flex; gap:10px; align-items:flex-start; margin-bottom:12px; }
+.loc-item .ico { font-size:1.05rem; line-height:1.4; }
+.foot-bottom { border-top:1px solid var(--border); padding:20px 0 40px; color:var(--muted); font-size:.82rem; text-align:center; }
+.foot-bottom a { color:var(--accent); text-decoration:none; }
+
+@keyframes floaty { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
 </style>
 </head>
 <body>
+<div id="progress"></div>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
 <header class="hero wrap">
-  <img class="avatar" src="https://avatars.githubusercontent.com/u/142447952?v=4" alt="Marcelo Lopes" width="104" height="104">
+  <div class="avatar-wrap"><img class="avatar" src="https://avatars.githubusercontent.com/u/142447952?v=4" alt="Marcelo Lopes" width="104" height="104"></div>
   <h1>Marcelo <span class="grad">Lopes</span></h1>
-  <p class="tagline">Production engineer with 15+ years in industrial automation, IT/OT networks and local AI. I build practical, lightweight and well-documented tools — all open source.</p>
+  <p class="tagline">Tech lover com mais de 30 anos de estrada em TI — dos primórdios da computação à IA generativa. Production engineer em automação industrial e redes IT/OT, construindo ferramentas práticas, leves e open source.</p>
   <div class="stats">
-    <div class="stat"><b>48</b><span>projects</span></div>
-    <div class="stat"><b>125</b><span>stars</span></div>
-    <div class="stat"><b>15+</b><span>years experience</span></div>
-    <div class="stat"><b>4</b><span>focus areas</span></div>
+    <div class="stat"><b data-count="30" data-suffix="+">0</b><span>years in IT</span></div>
+    <div class="stat"><b data-count="48">0</b><span>projects</span></div>
+    <div class="stat"><b data-count="125">0</b><span>stars</span></div>
+    <div class="stat"><b data-count="11">0</b><span>AI projects</span></div>
   </div>
   <div class="cta">
     <a class="primary" href="https://github.com/marceloasl99?tab=repositories">View repositories</a>
@@ -132,10 +181,11 @@ footer.site { border-top:1px solid var(--border); margin-top:70px; padding:30px 
     <a href="https://github.com/marceloasl99">GitHub profile</a>
   </div>
 </header>
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>IT/OT</span><i>&#10022;</i><span>Industrial Networks</span><i>&#10022;</i><span>PowerShell</span><i>&#10022;</i><span>Python</span><i>&#10022;</i><span>Generative AI</span><i>&#10022;</i><span>LLMs</span><i>&#10022;</i><span>RAG</span><i>&#10022;</i><span>n8n</span><i>&#10022;</i><span>Agents</span><i>&#10022;</i><span>OCR</span><i>&#10022;</i><span>SCADA</span><i>&#10022;</i><span>Cisco</span><i>&#10022;</i><span>Modbus</span><i>&#10022;</i><span>FortiGate</span><i>&#10022;</i><span>Docker</span><i>&#10022;</i><span>LXD</span><i>&#10022;</i><span>React</span><i>&#10022;</i><span>TypeScript</span><i>&#10022;</i><span>Streamlit</span><i>&#10022;</i><span>Jupyter</span><i>&#10022;</i><span>Linux</span><i>&#10022;</i><span>Cybersecurity</span><i>&#10022;</i><span>Automation</span><i>&#10022;</i><span>Open Source</span><i>&#10022;</i><span>IT/OT</span><i>&#10022;</i><span>Industrial Networks</span><i>&#10022;</i><span>PowerShell</span><i>&#10022;</i><span>Python</span><i>&#10022;</i><span>Generative AI</span><i>&#10022;</i><span>LLMs</span><i>&#10022;</i><span>RAG</span><i>&#10022;</i><span>n8n</span><i>&#10022;</i><span>Agents</span><i>&#10022;</i><span>OCR</span><i>&#10022;</i><span>SCADA</span><i>&#10022;</i><span>Cisco</span><i>&#10022;</i><span>Modbus</span><i>&#10022;</i><span>FortiGate</span><i>&#10022;</i><span>Docker</span><i>&#10022;</i><span>LXD</span><i>&#10022;</i><span>React</span><i>&#10022;</i><span>TypeScript</span><i>&#10022;</i><span>Streamlit</span><i>&#10022;</i><span>Jupyter</span><i>&#10022;</i><span>Linux</span><i>&#10022;</i><span>Cybersecurity</span><i>&#10022;</i><span>Automation</span><i>&#10022;</i><span>Open Source</span><i>&#10022;</i></div></div>
 <nav><div class="wrap"><ul>
   <li><a class="feat-link" href="#featured">&#9733; Featured</a></li>
   <li><a href="#ot">IT/OT &amp; Networks</a></li>
-  <li><a href="#ai">AI &amp; LLMs</a></li>
+  <li><a href="#ai">AI &amp; GenAI</a></li>
   <li><a href="#apps">Apps &amp; Tools</a></li>
   <li><a href="#cursos">Courses</a></li>
 </ul></div></nav>
@@ -228,10 +278,10 @@ footer.site { border-top:1px solid var(--border); margin-top:70px; padding:30px 
   <footer><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="stars">&#9733; 1</span></footer>
 </article></div>
 </section><section id="ai" class="reveal">
-  <header class="sec-head"><h2><span class="num">02</span>AI, LLMs & Automation</h2><p>Local RAG, LLM launchers, agent dashboards and AI pipelines.</p><span class="count">9 projects</span></header>
+  <header class="sec-head"><h2><span class="num">02</span>AI & Generative AI</h2><p>LLMs, RAG, agents, n8n workflows, OCR pipelines, generative media and AI-powered apps.</p><span class="count">11 projects</span></header>
   <div class="grid"><article class="card">
-  <div class="card-top"><h3><a href="https://github.com/marceloasl99/agy-cli-toolbar">agy-cli-toolbar</a></h3><div class="badges"><a class="live" href="https://marceloasl99.github.io/astro-history/" target="_blank" rel="noopener">demo &#8599;</a></div></div>
-  <p>Adaptive 2-line status bar for Google Antigravity CLI (agy) in pure Python. Tracks live API costs ($), context caching, 20-block quota bars &amp; token speed.</p>
+  <div class="card-top"><h3><a href="https://github.com/marceloasl99/AcupunctureOS">AcupunctureOS</a></h3><div class="badges"></div></div>
+  <p>Gestão para consultório de acupuntura: agenda, pacientes, prontuário com IA, planos de tratamento, financeiro, fiscal (recibos/NFS-e). D    jango + Docker, acesso via VPN.</p>
   <footer><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="stars">&#9733; 3</span></footer>
 </article><article class="card">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/antigravity-api-dashboard">antigravity-api-dashboard</a></h3><div class="badges"></div></div>
@@ -250,9 +300,9 @@ footer.site { border-top:1px solid var(--border); margin-top:70px; padding:30px 
   <p>Cross-platform terminal launcher (Windows, Linux &amp; macOS) for local GGUF LLMs with llama.cpp — responsive TUI with 8 themes, / autocomplete, auto CPU/Metal/Vulkan/CUDA tuning, Web UI, Local API &amp; 5-prompt model benchmark.</p>
   <footer><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="stars">&#9733; 3</span></footer>
 </article><article class="card">
-  <div class="card-top"><h3><a href="https://github.com/marceloasl99/deteccao-anomalias-transacoes">deteccao-anomalias-transacoes</a></h3><div class="badges"></div></div>
-  <p>Desafio DIO - deteccao de anomalias em transacoes (fraude cartao de credito)</p>
-  <footer><span class="lang"><i style="background:#DA5B0B"></i>Jupyter Notebook</span><span class="stars">&#9733; 1</span></footer>
+  <div class="card-top"><h3><a href="https://github.com/marceloasl99/dio-app-exemplo">dio-app-exemplo</a></h3><div class="badges"><a class="live" href="https://marceloasl99.github.io/dio-app-exemplo/" target="_blank" rel="noopener">demo &#8599;</a></div></div>
+  <p>Entrega DIO: app financeiro em React/TypeScript com chat MatriX IA, histórico fictício local (6 contas, 24 meses) e consulta sob demanda à Plaid Sandbox via Supabase Edge Function — credenciais nunca expostas no navegador. MCPs Pluggy/Plaid usados apenas no desenvolvimento; frontend publicado no GitHub Pages.</p>
+  <footer><span class="lang"><i style="background:#3178c6"></i>TypeScript</span><span class="stars">&#9733; 1</span></footer>
 </article><article class="card">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/dio-lab-vibe-coding-app-financas">dio-lab-vibe-coding-app-financas</a></h3><div class="badges"><a class="live" href="https://marceloasl99.github.io/dio-lab-vibe-coding-app-financas/" target="_blank" rel="noopener">demo &#8599;</a></div></div>
   <p>App de finanças pessoais por conversa em linguagem natural — Protótipo React/TS do desafio DIO Vibe Coding, com parser PT-BR determinístico e deploy no GitHub Pages.</p>
@@ -265,14 +315,18 @@ footer.site { border-top:1px solid var(--border); margin-top:70px; padding:30px 
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/dio-podcast-ia">dio-podcast-ia</a></h3><div class="badges"><a class="live" href="https://marceloasl99.github.io/dio-podcast-ia/" target="_blank" rel="noopener">demo &#8599;</a></div></div>
   <p>Podcast &quot;Commit na Carreira&quot; — episódio sobre portfólio e entrevistas criado 100% com IA: roteiro via ChatG    PT, voz via ElevenLabs, capa via Gemini e edição via ffmpeg. Prompts e processo documentados. Entrega do de    safio DIO.</p>
   <footer><span class="lang"><i style="background:#e34c26"></i>HTML</span><span class="stars">&#9733; 1</span></footer>
-</article></div>
-</section><section id="apps" class="reveal">
-  <header class="sec-head"><h2><span class="num">03</span>Web Apps & Tools</h2><p>Calculators, offline toolkits, games, dashboards and published apps.</p><span class="count">23 projects</span></header>
-  <div class="grid"><article class="card">
-  <div class="card-top"><h3><a href="https://github.com/marceloasl99/AcupunctureOS">AcupunctureOS</a></h3><div class="badges"></div></div>
-  <p>Gestão para consultório de acupuntura: agenda, pacientes, prontuário com IA, planos de tratamento, financeiro, fiscal (recibos/NFS-e). D    jango + Docker, acesso via VPN.</p>
+</article><article class="card">
+  <div class="card-top"><h3><a href="https://github.com/marceloasl99/agy-cli-toolbar">agy-cli-toolbar</a></h3><div class="badges"><a class="live" href="https://marceloasl99.github.io/astro-history/" target="_blank" rel="noopener">demo &#8599;</a></div></div>
+  <p>Adaptive 2-line status bar for Google Antigravity CLI (agy) in pure Python. Tracks live API costs ($), context caching, 20-block quota bars &amp; token speed.</p>
   <footer><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="stars">&#9733; 3</span></footer>
 </article><article class="card">
+  <div class="card-top"><h3><a href="https://github.com/marceloasl99/deteccao-anomalias-transacoes">deteccao-anomalias-transacoes</a></h3><div class="badges"></div></div>
+  <p>Desafio DIO - deteccao de anomalias em transacoes (fraude cartao de credito)</p>
+  <footer><span class="lang"><i style="background:#DA5B0B"></i>Jupyter Notebook</span><span class="stars">&#9733; 1</span></footer>
+</article></div>
+</section><section id="apps" class="reveal">
+  <header class="sec-head"><h2><span class="num">03</span>Web Apps & Tools</h2><p>Calculators, offline toolkits, games, dashboards and published apps.</p><span class="count">21 projects</span></header>
+  <div class="grid"><article class="card">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/arcade-retro-web">arcade-retro-web</a></h3><div class="badges"><a class="live" href="https://marceloasl99.github.io/arcade-retro-web/" target="_blank" rel="noopener">demo &#8599;</a></div></div>
   <p>Authentic collection of 12 classic retro arcade games with CRT cabinet aesthetics, Web Audio API sound synthesis, and mobile touch controls.</p>
   <footer><span class="lang"><i style="background:#f1e05a"></i>JavaScript</span><span class="stars">&#9733; 3</span></footer>
@@ -353,10 +407,6 @@ footer.site { border-top:1px solid var(--border); margin-top:70px; padding:30px 
   <p>Análise estatística, simulador e planejador de bolões para a Mega-Sena — app web standalone + dashboard Streamlit + pipeline Python com dados oficiais CAIXA</p>
   <footer><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="stars">&#9733; 2</span></footer>
 </article><article class="card">
-  <div class="card-top"><h3><a href="https://github.com/marceloasl99/dio-app-exemplo">dio-app-exemplo</a></h3><div class="badges"><a class="live" href="https://marceloasl99.github.io/dio-app-exemplo/" target="_blank" rel="noopener">demo &#8599;</a></div></div>
-  <p>Entrega DIO: app financeiro em React/TypeScript com chat MatriX IA, histórico fictício local (6 contas, 24 meses) e consulta sob demanda à Plaid Sandbox via Supabase Edge Function — credenciais nunca expostas no navegador. MCPs Pluggy/Plaid usados apenas no desenvolvimento; frontend publicado no GitHub Pages.</p>
-  <footer><span class="lang"><i style="background:#3178c6"></i>TypeScript</span><span class="stars">&#9733; 1</span></footer>
-</article><article class="card">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/dio-meus-desafios-criativos">dio-meus-desafios-criativos</a></h3><div class="badges"></div></div>
   <p>Open-source project on GitHub.</p>
   <footer><span class="stars">&#9733; 1</span></footer>
@@ -374,10 +424,69 @@ footer.site { border-top:1px solid var(--border); margin-top:70px; padding:30px 
 </article></div>
 </section>
 </main>
-<footer class="site"><div class="wrap">Marcelo Lopes &middot; <a href="https://github.com/marceloasl99" style="color:var(--accent)">github.com/marceloasl99</a></div></footer>
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Marcelo Lopes</h4>
+        <p>Tech lover e production engineer. Automação industrial, redes IT/OT e IA generativa — tudo documentado e open source.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#featured">Featured</a></li>
+          <li><a href="#ot">IT/OT &amp; Networks</a></li>
+          <li><a href="#ai">AI &amp; GenAI</a></li>
+          <li><a href="#apps">Apps &amp; Tools</a></li>
+          <li><a href="#cursos">Courses</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Location</h4>
+        <div class="loc-item"><span class="ico">&#128205;</span><div><strong>Based in</strong><br>São Paulo, SP — Brasil</div></div>
+        <div class="loc-item"><span class="ico">&#127470;&#127466;</span><div><strong>Naturalidade</strong><br>Brasil &middot; Itália</div></div>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="https://github.com/marceloasl99" target="_blank" rel="noopener">github.com/marceloasl99</a></li>
+          <li><a href="https://www.linkedin.com/in/marcelo-as-lopes" target="_blank" rel="noopener">linkedin.com/in/marcelo-as-lopes</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">&copy; 2027 Marcelo Lopes &middot; Built with plain HTML &amp; CSS &middot; <a href="https://github.com/marceloasl99/marceloasl99.github.io">source</a></div>
+  </div>
+</footer>
 <script>
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold:.08 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// scroll progress
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  document.getElementById('progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, { passive:true });
+
+// count-up stats
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target, target = +el.dataset.count, suffix = el.dataset.suffix || '';
+  const t0 = performance.now(), dur = 1400;
+  (function tick(t) {
+    const p = Math.min((t - t0) / dur, 1), ease = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(target * ease) + suffix;
+    if (p < 1) requestAnimationFrame(tick);
+  })(t0);
+  cio.unobserve(el);
+}), { threshold:.6 });
+document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+
+// card spotlight
+document.querySelectorAll('.card').forEach(c => c.addEventListener('mousemove', e => {
+  const r = c.getBoundingClientRect();
+  c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+  c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}));
 </script>
 </body>
 </html>
