@@ -72,7 +72,7 @@ header.hero { padding:34px 0 22px; }
 .hero-grid { display:grid; grid-template-columns:auto 1fr; gap:44px; align-items:center; max-width:960px; margin:0 auto; }
 .hero-id { display:flex; align-items:center; gap:32px; }
 .hero-name { display:flex; flex-direction:column; align-items:flex-start; gap:12px; min-width:0; flex:1; }
-.avatar { width:216px; height:216px; border-radius:50%; border:1px solid var(--border); box-shadow:0 8px 28px rgba(0,0,0,.35); display:block; flex-shrink:0; object-fit:cover; }
+.avatar { width:160px; height:160px; border-radius:50%; border:1px solid var(--border); box-shadow:0 8px 28px rgba(0,0,0,.35); display:block; flex-shrink:0; object-fit:cover; }
 .hero-id h1 { margin:0; font-size:clamp(1.7rem,3.4vw,2.4rem); font-weight:600; letter-spacing:-.01em; white-space:nowrap; }
 h1 .grad { background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
 .role { display:inline-block; padding:5px 16px; border-radius:999px; border:1px solid var(--border); background:var(--card); color:var(--muted); font-size:.8rem; font-weight:500; letter-spacing:.04em; white-space:normal; }
@@ -104,7 +104,11 @@ nav a:hover { color:var(--text); background:var(--card); }
 .tool-btn { padding:7px 13px; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--muted); font-size:.8rem; font-weight:600; cursor:pointer; transition:.2s; font-family:inherit; }
 .tool-btn:hover { color:var(--text); border-color:var(--accent); }
 .tool-btn.active { color:var(--accent); border-color:var(--accent); }
-.lang-flag { width:24px; height:16px; object-fit:cover; border-radius:2px; border:1px solid var(--border); display:inline-block; vertical-align:middle; margin-right:2px; }
+.lang-sel { display:inline-flex; border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+.lang-opt { padding:6px 10px; background:transparent; border:none; cursor:pointer; opacity:.4; transition:.2s; display:flex; align-items:center; }
+.lang-opt img { width:22px; height:15px; object-fit:cover; border-radius:2px; display:block; }
+.lang-opt:hover { opacity:.75; }
+.lang-opt.active { opacity:1; background:var(--card); box-shadow:inset 0 0 0 1px var(--accent); }
 
 main { padding:10px 0 20px; }
 section { margin:38px 0; }
@@ -162,7 +166,7 @@ section { margin:38px 0; }
   .hero-grid { grid-template-columns:1fr; gap:24px; text-align:center; }
   .hero-id { flex-direction:column; gap:18px; }
   .hero-name { align-items:center; }
-  .avatar { width:150px; height:150px; }
+  .avatar { width:120px; height:120px; }
   .hero-id h1 { white-space:normal; }
   .stats, .cta { justify-content:center; }
   .tagline { margin:0 auto 18px; }
@@ -191,7 +195,7 @@ footer.site { border-top:1px solid var(--border); margin-top:52px; background:li
 <header class="hero wrap">
   <div class="hero-grid">
     <div class="hero-id">
-      <img class="avatar" src="https://avatars.githubusercontent.com/u/142447952?v=4" alt="Marcelo Lopes" width="216" height="216">
+      <img class="avatar" src="https://avatars.githubusercontent.com/u/142447952?v=4" alt="Marcelo Lopes" width="160" height="160">
       <div class="hero-name">
         <h1>Marcelo <span class="grad">Lopes</span></h1>
         <p class="role"><b data-en="Production Engineer" data-pt="Engenheiro de Produção">Production Engineer</b> &middot; <span data-en="30+ years in IT" data-pt="30+ anos em TI">30+ years in IT</span></p>
@@ -222,8 +226,10 @@ footer.site { border-top:1px solid var(--border); margin-top:52px; background:li
   <li><a href="#apps" data-i18n="navApps">Apps &amp; Tools</a></li>
   <li><a href="#cursos" data-i18n="navCursos">Courses</a></li>
   <li class="nav-tools">
-    <img class="lang-flag" id="langFlag" src="assets/flags/us.png" alt="English" width="24" height="16">
-    <button class="tool-btn" id="langBtn" title="Language / Idioma">PT</button>
+    <div class="lang-sel" role="group" aria-label="Language / Idioma">
+      <button class="lang-opt active" data-set-lang="en" title="English"><img src="assets/flags/us.png" alt="English" width="22" height="15"></button>
+      <button class="lang-opt" data-set-lang="pt" title="Português"><img src="assets/flags/br.png" alt="Português" width="22" height="15"></button>
+    </div>
     <button class="tool-btn" id="themeBtn" title="Theme">&#9790;</button>
   </li>
 </ul></div></nav>
@@ -517,12 +523,9 @@ function applyLang(l) {
   document.documentElement.lang = l === 'pt' ? 'pt-BR' : 'en';
   document.querySelectorAll('[data-i18n]').forEach(el => { const v = I18N[l][el.dataset.i18n]; if (v) el.textContent = v; });
   document.querySelectorAll('[data-en][data-pt]').forEach(el => { el.textContent = el.dataset[l]; });
-  document.getElementById('langBtn').textContent = l === 'pt' ? 'EN' : 'PT';
-  const f = document.getElementById('langFlag');
-  f.src = l === 'pt' ? 'assets/flags/br.png' : 'assets/flags/us.png';
-  f.alt = l === 'pt' ? 'Português' : 'English';
+  document.querySelectorAll('.lang-opt').forEach(b => b.classList.toggle('active', b.dataset.setLang === l));
 }
-document.getElementById('langBtn').addEventListener('click', () => applyLang(lang === 'pt' ? 'en' : 'pt'));
+document.querySelectorAll('.lang-opt').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.setLang)));
 applyLang(lang);
 
 // ===== theme =====
