@@ -68,15 +68,12 @@ body::before {
 h1,h2,h3 { font-family:'Space Grotesk',sans-serif; letter-spacing:-.02em; }
 a { color:var(--accent); }
 
-header.hero { padding:96px 0 48px; text-align:center; }
-.avatar-wrap { position:relative; display:inline-block; margin-bottom:26px; }
-.avatar-wrap::before { content:""; position:absolute; inset:-14px; border-radius:50%; background:conic-gradient(from 0deg,var(--accent),var(--accent2),var(--green),var(--accent)); animation:spin 6s linear infinite; opacity:.7; }
-.avatar-wrap::after { content:""; position:absolute; inset:-8px; border-radius:50%; background:var(--bg); }
-.avatar { position:relative; width:104px; height:104px; border-radius:50%; border:3px solid var(--border); display:block; }
-@keyframes spin { to { transform:rotate(360deg); } }
-h1 { font-size:clamp(2.1rem,5.5vw,3.2rem); font-weight:700; }
-h1 .grad { background:linear-gradient(90deg,var(--accent),var(--accent2),var(--green),var(--accent)); background-size:300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:gradmove 8s linear infinite; }
-@keyframes gradmove { to { background-position:300% 0; } }
+header.hero { padding:88px 0 44px; text-align:center; }
+.avatar { width:88px; height:88px; border-radius:50%; border:1px solid var(--border); box-shadow:0 8px 28px rgba(0,0,0,.35); display:block; margin:0 auto 22px; }
+h1 { font-size:clamp(1.7rem,3.6vw,2.2rem); font-weight:600; letter-spacing:-.01em; }
+h1 .grad { background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.role { display:inline-block; margin-top:12px; padding:6px 18px; border-radius:999px; border:1px solid var(--border); background:var(--card); color:var(--muted); font-size:.82rem; font-weight:500; letter-spacing:.04em; }
+.role b { color:var(--accent); font-weight:600; }
 .tagline { color:var(--muted); font-size:1.13rem; max-width:680px; margin:18px auto 0; }
 .stats { display:flex; justify-content:center; gap:40px; margin-top:34px; flex-wrap:wrap; }
 .stat { text-align:center; }
@@ -159,7 +156,7 @@ section { margin:56px 0; }
 .reveal.visible { opacity:1; transform:none; }
 @media (prefers-reduced-motion:reduce) {
   .reveal { opacity:1; transform:none; transition:none; }
-  .orb,.ticker-track,h1 .grad,.avatar-wrap::before { animation:none; }
+  .orb,.ticker-track { animation:none; }
   html { scroll-behavior:auto; }
 }
 @media (max-width:560px) { .stats { gap:22px; } .card-top { flex-direction:column; } .badges { flex-direction:row; } }
@@ -181,9 +178,10 @@ footer.site { border-top:1px solid var(--border); margin-top:80px; background:li
 <div id="progress"></div>
 <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
 <header class="hero wrap">
-  <div class="avatar-wrap"><img class="avatar" src="https://avatars.githubusercontent.com/u/142447952?v=4" alt="Marcelo Lopes" width="104" height="104"></div>
+  <img class="avatar" src="https://avatars.githubusercontent.com/u/142447952?v=4" alt="Marcelo Lopes" width="88" height="88">
   <h1>Marcelo <span class="grad">Lopes</span></h1>
-  <p class="tagline" data-en="Tech lover with 30+ years in IT — from the early days of computing to generative AI. Production engineer in industrial automation and IT/OT networks, building practical, lightweight, well-documented open-source tools." data-pt="Tech lover com mais de 30 anos de estrada em TI — dos primórdios da computação à IA generativa. Production engineer em automação industrial e redes IT/OT, construindo ferramentas open source práticas, leves e bem documentadas.">Tech lover with 30+ years in IT — from the early days of computing to generative AI. Production engineer in industrial automation and IT/OT networks, building practical, lightweight, well-documented open-source tools.</p>
+  <p class="role"><b data-en="Production Engineer" data-pt="Engenheiro de Produção">Production Engineer</b> &middot; <span data-en="30+ years in IT" data-pt="30+ anos em TI">30+ years in IT</span></p>
+  <p class="tagline" data-en="From industrial automation and IT/OT networks to generative AI — I build practical, lightweight, well-documented open-source tools." data-pt="Da automação industrial e redes IT/OT à IA generativa — construo ferramentas open source práticas, leves e bem documentadas.">From industrial automation and IT/OT networks to generative AI — I build practical, lightweight, well-documented open-source tools.</p>
   <div class="stats">
     <div class="stat"><b data-count="30" data-suffix="+">0</b><span data-i18n="yearsIT">years in IT</span></div>
     <div class="stat"><b data-count="41">0</b><span data-i18n="projects">projects</span></div>
