@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Marcelo Lopes — Tech Lover · IT/OT, Generative AI & Open Source</title>
-<meta name="description" content="Marcelo Lopes — tech lover with 30+ years in IT: industrial automation, IT/OT networks, generative AI and 48 open-source projects in PowerShell, Python, JavaScript and web tools.">
+<meta name="description" content="Marcelo Lopes — tech lover with 30+ years in IT: industrial automation, IT/OT networks, generative AI and 41 open-source projects in PowerShell, Python, JavaScript and web tools.">
 <meta name="keywords" content="IT/OT, industrial automation, generative AI, LLM, RAG, open source, PowerShell, Python, JavaScript, tech, marceloasl99">
 <meta name="author" content="Marcelo Lopes">
 <meta name="robots" content="index, follow">
@@ -25,9 +25,20 @@
 <meta name="msvalidate.01" content="EEBFDC1008A52E4E568D220B6F034EA7" />
 <style>
 :root {
-  --bg:#0a0e14; --card:#11161f; --card-h:#151c28;
+  --bg:#0a0e14; --bg2:#0d1219; --card:#11161f; --card-h:#151c28;
   --border:#1f2937; --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff;
   --accent2:#bc8cff; --green:#3fb950; --radius:14px;
+  --shadow:0 12px 32px rgba(0,0,0,.45);
+  --orb-op:.16;
+  color-scheme:dark;
+}
+[data-theme="light"] {
+  --bg:#f6f8fa; --bg2:#ffffff; --card:#ffffff; --card-h:#f0f3f6;
+  --border:#d0d7de; --text:#1f2328; --muted:#57606a; --accent:#0969da;
+  --accent2:#8250df; --green:#1a7f37;
+  --shadow:0 12px 32px rgba(140,149,159,.25);
+  --orb-op:.10;
+  color-scheme:light;
 }
 * { box-sizing:border-box; margin:0; padding:0; }
 html { scroll-behavior:smooth; }
@@ -35,31 +46,28 @@ body {
   background:var(--bg); color:var(--text);
   font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   line-height:1.65; -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
+  overflow-x:hidden; transition:background .3s, color .3s;
 }
 body::before {
   content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
   background:
-    radial-gradient(600px 300px at 15% -5%, rgba(88,166,255,.12), transparent 60%),
-    radial-gradient(500px 280px at 85% 0%, rgba(188,140,255,.10), transparent 60%),
-    radial-gradient(700px 400px at 50% 110%, rgba(63,185,80,.07), transparent 60%);
+    radial-gradient(600px 300px at 15% -5%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 60%),
+    radial-gradient(500px 280px at 85% 0%, color-mix(in srgb, var(--accent2) 10%, transparent), transparent 60%),
+    radial-gradient(700px 400px at 50% 110%, color-mix(in srgb, var(--green) 7%, transparent), transparent 60%);
 }
-/* orbs animados */
-.orb { position:fixed; border-radius:50%; filter:blur(90px); opacity:.16; z-index:-1; pointer-events:none; }
-.orb.o1 { width:420px; height:420px; background:#1f6feb; top:-120px; left:-100px; animation:drift1 22s ease-in-out infinite alternate; }
-.orb.o2 { width:380px; height:380px; background:#8957e5; top:30%; right:-140px; animation:drift2 26s ease-in-out infinite alternate; }
-.orb.o3 { width:340px; height:340px; background:#238636; bottom:-140px; left:30%; animation:drift1 30s ease-in-out infinite alternate-reverse; }
+.orb { position:fixed; border-radius:50%; filter:blur(90px); opacity:var(--orb-op); z-index:-1; pointer-events:none; }
+.orb.o1 { width:420px; height:420px; background:var(--accent); top:-120px; left:-100px; animation:drift1 22s ease-in-out infinite alternate; }
+.orb.o2 { width:380px; height:380px; background:var(--accent2); top:30%; right:-140px; animation:drift2 26s ease-in-out infinite alternate; }
+.orb.o3 { width:340px; height:340px; background:var(--green); bottom:-140px; left:30%; animation:drift1 30s ease-in-out infinite alternate-reverse; }
 @keyframes drift1 { from { transform:translate(0,0) scale(1); } to { transform:translate(70px,50px) scale(1.12); } }
 @keyframes drift2 { from { transform:translate(0,0) scale(1); } to { transform:translate(-60px,80px) scale(.92); } }
 
-/* scroll progress */
 #progress { position:fixed; top:0; left:0; height:3px; width:0%; z-index:100; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .1s linear; }
 
 .wrap { max-width:1120px; margin:0 auto; padding:0 22px; position:relative; }
 h1,h2,h3 { font-family:'Space Grotesk',sans-serif; letter-spacing:-.02em; }
 a { color:var(--accent); }
 
-/* hero */
 header.hero { padding:96px 0 48px; text-align:center; }
 .avatar-wrap { position:relative; display:inline-block; margin-bottom:26px; }
 .avatar-wrap::before { content:""; position:absolute; inset:-14px; border-radius:50%; background:conic-gradient(from 0deg,var(--accent),var(--accent2),var(--green),var(--accent)); animation:spin 6s linear infinite; opacity:.7; }
@@ -76,23 +84,25 @@ h1 .grad { background:linear-gradient(90deg,var(--accent),var(--accent2),var(--g
 .stat span { font-size:.78rem; color:var(--muted); text-transform:uppercase; letter-spacing:.09em; }
 .cta { margin-top:32px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
 .cta a { text-decoration:none; padding:11px 26px; border-radius:999px; font-weight:500; font-size:.92rem; transition:.25s; border:1px solid var(--border); color:var(--text); background:var(--card); }
-.cta a:hover { border-color:var(--accent); transform:translateY(-2px); box-shadow:0 8px 24px rgba(88,166,255,.15); }
+.cta a:hover { border-color:var(--accent); transform:translateY(-2px); box-shadow:0 8px 24px color-mix(in srgb, var(--accent) 15%, transparent); }
 .cta a.primary { background:linear-gradient(135deg,#1f6feb,#388bfd); border-color:transparent; color:#fff; }
+[data-theme="light"] .cta a.primary { background:linear-gradient(135deg,#0969da,#54aeff); }
 
-/* ticker */
-.ticker { border-top:1px solid var(--border); border-bottom:1px solid var(--border); overflow:hidden; padding:14px 0; margin:10px 0 0; background:rgba(17,22,31,.5); }
+.ticker { border-top:1px solid var(--border); border-bottom:1px solid var(--border); overflow:hidden; padding:14px 0; margin:10px 0 0; background:color-mix(in srgb, var(--card) 50%, transparent); }
 .ticker-track { display:flex; gap:34px; width:max-content; animation:tick 40s linear infinite; }
 .ticker:hover .ticker-track { animation-play-state:paused; }
 .ticker span { font-family:'Space Grotesk'; font-size:.85rem; color:var(--muted); white-space:nowrap; letter-spacing:.06em; text-transform:uppercase; }
 .ticker i { color:var(--accent2); font-style:normal; }
 @keyframes tick { to { transform:translateX(-50%); } }
 
-/* nav */
-nav { position:sticky; top:0; z-index:50; background:rgba(10,14,20,.78); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
-nav ul { display:flex; gap:6px; list-style:none; overflow-x:auto; padding:4px 0; }
+nav { position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+nav ul { display:flex; gap:6px; list-style:none; overflow-x:auto; padding:4px 0; align-items:center; }
 nav a { display:block; padding:9px 16px; color:var(--muted); text-decoration:none; font-size:.88rem; font-weight:500; white-space:nowrap; border-radius:8px; transition:.2s; }
 nav a:hover { color:var(--text); background:var(--card); }
-nav a.feat-link { color:var(--accent2); }
+.nav-tools { margin-left:auto; display:flex; gap:6px; padding-right:4px; }
+.tool-btn { padding:7px 13px; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--muted); font-size:.8rem; font-weight:600; cursor:pointer; transition:.2s; font-family:inherit; }
+.tool-btn:hover { color:var(--text); border-color:var(--accent); }
+.tool-btn.active { color:var(--accent); border-color:var(--accent); }
 
 main { padding:20px 0 30px; }
 section { margin:56px 0; }
@@ -102,16 +112,9 @@ section { margin:56px 0; }
 .sec-head p { color:var(--muted); font-size:.95rem; flex:1; min-width:220px; }
 .count { font-size:.78rem; color:var(--muted); background:var(--card); border:1px solid var(--border); padding:3px 12px; border-radius:999px; }
 
-.featured-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:18px; }
-.featured-card {
-  background:linear-gradient(135deg,rgba(88,166,255,.08),rgba(188,140,255,.06)), linear-gradient(180deg,var(--card-h),var(--card));
-  border-color:rgba(88,166,255,.35);
-}
-.featured-card:hover { border-color:var(--accent); box-shadow:0 12px 32px rgba(0,0,0,.45), 0 0 24px rgba(88,166,255,.12); }
-
 .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:18px; }
 .card {
-  position:relative; overflow:hidden;
+  position:relative; overflow:hidden; cursor:pointer;
   background:linear-gradient(180deg,var(--card-h),var(--card));
   border:1px solid var(--border); border-radius:var(--radius);
   padding:20px 22px; display:flex; flex-direction:column; gap:9px;
@@ -119,17 +122,19 @@ section { margin:56px 0; }
 }
 .card::before {
   content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .3s;
-  background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%), rgba(88,166,255,.09), transparent 65%);
+  background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%), color-mix(in srgb, var(--accent) 9%, transparent), transparent 65%);
 }
-.card:hover { transform:translateY(-4px); border-color:#388bfd; box-shadow:0 12px 32px rgba(0,0,0,.45), 0 0 0 1px rgba(88,166,255,.15); }
+.card:hover { transform:translateY(-4px); border-color:var(--accent); box-shadow:var(--shadow); }
 .card:hover::before { opacity:1; }
+.card:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 .card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
 .card h3 { font-size:1.02rem; padding-top:2px; }
-.card h3 a { color:var(--text); text-decoration:none; }
+.card h3 a { color:var(--text); text-decoration:none; position:static; }
+.card h3 a::after { content:""; position:absolute; inset:0; border-radius:inherit; }
 .card h3 a:hover { color:var(--accent); }
-.badges { display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex-shrink:0; }
-.live { font-size:.75rem; font-weight:600; color:var(--green); text-decoration:none; background:rgba(63,185,80,.1); border:1px solid rgba(63,185,80,.25); padding:2px 10px; border-radius:999px; white-space:nowrap; }
-.live:hover { background:rgba(63,185,80,.18); }
+.badges { display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex-shrink:0; position:relative; z-index:2; }
+.live { font-size:.75rem; font-weight:600; color:var(--green); text-decoration:none; background:color-mix(in srgb, var(--green) 10%, transparent); border:1px solid color-mix(in srgb, var(--green) 25%, transparent); padding:2px 10px; border-radius:999px; white-space:nowrap; }
+.live:hover { background:color-mix(in srgb, var(--green) 18%, transparent); }
 .tag { font-size:.7rem; font-weight:600; color:var(--muted); background:var(--bg); border:1px solid var(--border); padding:2px 9px; border-radius:999px; text-transform:uppercase; letter-spacing:.05em; }
 .card p { color:var(--muted); font-size:.88rem; flex:1; }
 .card footer { display:flex; gap:14px; font-size:.78rem; color:var(--muted); align-items:center; }
@@ -137,17 +142,29 @@ section { margin:56px 0; }
 .lang i { width:8px; height:8px; border-radius:50%; }
 .stars { color:#e3b341; }
 
+/* detalhes no hover */
+.more { max-height:0; opacity:0; overflow:hidden; transition:max-height .35s ease, opacity .3s ease, margin .3s; }
+.card:hover .more, .card:focus-visible .more { max-height:160px; opacity:1; margin-top:4px; }
+.more-row { display:flex; flex-wrap:wrap; gap:6px; }
+.topic { font-size:.7rem; color:var(--accent); background:color-mix(in srgb, var(--accent) 10%, transparent); border:1px solid color-mix(in srgb, var(--accent) 25%, transparent); padding:2px 9px; border-radius:999px; }
+.more-meta { font-size:.72rem; color:var(--muted); margin-top:8px; }
+.card::after {
+  content:"View on GitHub 92"; position:absolute; right:16px; bottom:14px;
+  font-size:.75rem; font-weight:600; color:var(--accent); opacity:0; transform:translateY(4px);
+  transition:opacity .25s, transform .25s; pointer-events:none;
+}
+.card:hover::after, .card:focus-visible::after { opacity:1; transform:none; }
+
 .reveal { opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
 .reveal.visible { opacity:1; transform:none; }
 @media (prefers-reduced-motion:reduce) {
   .reveal { opacity:1; transform:none; transition:none; }
-  .orb,.ticker-track,h1 .grad { animation:none; }
+  .orb,.ticker-track,h1 .grad,.avatar-wrap::before { animation:none; }
   html { scroll-behavior:auto; }
 }
 @media (max-width:560px) { .stats { gap:22px; } .card-top { flex-direction:column; } .badges { flex-direction:row; } }
 
-/* footer */
-footer.site { border-top:1px solid var(--border); margin-top:80px; background:linear-gradient(180deg,transparent,rgba(88,166,255,.04)); }
+footer.site { border-top:1px solid var(--border); margin-top:80px; background:linear-gradient(180deg,transparent,color-mix(in srgb, var(--accent) 4%, transparent)); }
 .foot-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:32px; padding:44px 0 30px; }
 .foot-grid h4 { font-family:'Space Grotesk'; font-size:.95rem; margin-bottom:14px; color:var(--text); }
 .foot-grid p, .foot-grid li { color:var(--muted); font-size:.88rem; list-style:none; }
@@ -158,8 +175,6 @@ footer.site { border-top:1px solid var(--border); margin-top:80px; background:li
 .loc-item .ico { font-size:1.05rem; line-height:1.4; }
 .foot-bottom { border-top:1px solid var(--border); padding:20px 0 40px; color:var(--muted); font-size:.82rem; text-align:center; }
 .foot-bottom a { color:var(--accent); text-decoration:none; }
-
-@keyframes floaty { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
 </style>
 </head>
 <body>
@@ -168,259 +183,247 @@ footer.site { border-top:1px solid var(--border); margin-top:80px; background:li
 <header class="hero wrap">
   <div class="avatar-wrap"><img class="avatar" src="https://avatars.githubusercontent.com/u/142447952?v=4" alt="Marcelo Lopes" width="104" height="104"></div>
   <h1>Marcelo <span class="grad">Lopes</span></h1>
-  <p class="tagline">Tech lover com mais de 30 anos de estrada em TI — dos primórdios da computação à IA generativa. Production engineer em automação industrial e redes IT/OT, construindo ferramentas práticas, leves e open source.</p>
+  <p class="tagline" data-en="Tech lover with 30+ years in IT — from the early days of computing to generative AI. Production engineer in industrial automation and IT/OT networks, building practical, lightweight, well-documented open-source tools." data-pt="Tech lover com mais de 30 anos de estrada em TI — dos primórdios da computação à IA generativa. Production engineer em automação industrial e redes IT/OT, construindo ferramentas open source práticas, leves e bem documentadas.">Tech lover with 30+ years in IT — from the early days of computing to generative AI. Production engineer in industrial automation and IT/OT networks, building practical, lightweight, well-documented open-source tools.</p>
   <div class="stats">
-    <div class="stat"><b data-count="30" data-suffix="+">0</b><span>years in IT</span></div>
-    <div class="stat"><b data-count="48">0</b><span>projects</span></div>
-    <div class="stat"><b data-count="125">0</b><span>stars</span></div>
-    <div class="stat"><b data-count="11">0</b><span>AI projects</span></div>
+    <div class="stat"><b data-count="30" data-suffix="+">0</b><span data-i18n="yearsIT">years in IT</span></div>
+    <div class="stat"><b data-count="41">0</b><span data-i18n="projects">projects</span></div>
+    <div class="stat"><b data-count="116">0</b><span data-i18n="stars">stars</span></div>
+    <div class="stat"><b data-count="6">0</b><span data-i18n="aiProjects">AI projects</span></div>
   </div>
   <div class="cta">
-    <a class="primary" href="https://github.com/marceloasl99?tab=repositories">View repositories</a>
+    <a class="primary" href="https://github.com/marceloasl99?tab=repositories" data-i18n="ctaRepos">View repositories</a>
     <a href="https://www.linkedin.com/in/marcelo-as-lopes">LinkedIn</a>
-    <a href="https://github.com/marceloasl99">GitHub profile</a>
+    <a href="https://github.com/marceloasl99" data-i18n="ctaProfile">GitHub profile</a>
   </div>
 </header>
 <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>IT/OT</span><i>&#10022;</i><span>Industrial Networks</span><i>&#10022;</i><span>PowerShell</span><i>&#10022;</i><span>Python</span><i>&#10022;</i><span>Generative AI</span><i>&#10022;</i><span>LLMs</span><i>&#10022;</i><span>RAG</span><i>&#10022;</i><span>n8n</span><i>&#10022;</i><span>Agents</span><i>&#10022;</i><span>OCR</span><i>&#10022;</i><span>SCADA</span><i>&#10022;</i><span>Cisco</span><i>&#10022;</i><span>Modbus</span><i>&#10022;</i><span>FortiGate</span><i>&#10022;</i><span>Docker</span><i>&#10022;</i><span>LXD</span><i>&#10022;</i><span>React</span><i>&#10022;</i><span>TypeScript</span><i>&#10022;</i><span>Streamlit</span><i>&#10022;</i><span>Jupyter</span><i>&#10022;</i><span>Linux</span><i>&#10022;</i><span>Cybersecurity</span><i>&#10022;</i><span>Automation</span><i>&#10022;</i><span>Open Source</span><i>&#10022;</i><span>IT/OT</span><i>&#10022;</i><span>Industrial Networks</span><i>&#10022;</i><span>PowerShell</span><i>&#10022;</i><span>Python</span><i>&#10022;</i><span>Generative AI</span><i>&#10022;</i><span>LLMs</span><i>&#10022;</i><span>RAG</span><i>&#10022;</i><span>n8n</span><i>&#10022;</i><span>Agents</span><i>&#10022;</i><span>OCR</span><i>&#10022;</i><span>SCADA</span><i>&#10022;</i><span>Cisco</span><i>&#10022;</i><span>Modbus</span><i>&#10022;</i><span>FortiGate</span><i>&#10022;</i><span>Docker</span><i>&#10022;</i><span>LXD</span><i>&#10022;</i><span>React</span><i>&#10022;</i><span>TypeScript</span><i>&#10022;</i><span>Streamlit</span><i>&#10022;</i><span>Jupyter</span><i>&#10022;</i><span>Linux</span><i>&#10022;</i><span>Cybersecurity</span><i>&#10022;</i><span>Automation</span><i>&#10022;</i><span>Open Source</span><i>&#10022;</i></div></div>
 <nav><div class="wrap"><ul>
-  <li><a class="feat-link" href="#featured">&#9733; Featured</a></li>
-  <li><a href="#ot">IT/OT &amp; Networks</a></li>
-  <li><a href="#ai">AI &amp; GenAI</a></li>
-  <li><a href="#apps">Apps &amp; Tools</a></li>
-  <li><a href="#cursos">Courses</a></li>
+  <li><a href="#ot" data-i18n="navOT">IT/OT &amp; Networks</a></li>
+  <li><a href="#ai" data-i18n="navAI">AI &amp; GenAI</a></li>
+  <li><a href="#apps" data-i18n="navApps">Apps &amp; Tools</a></li>
+  <li><a href="#cursos" data-i18n="navCursos">Courses</a></li>
+  <li class="nav-tools">
+    <button class="tool-btn" id="langBtn" title="Language / Idioma">PT</button>
+    <button class="tool-btn" id="themeBtn" title="Theme">&#9790;</button>
+  </li>
 </ul></div></nav>
 <main class="wrap">
-<section id="featured" class="reveal">
-  <header class="sec-head"><h2>&#9733; Featured Projects</h2><p>Highlights across all repositories.</p><span class="count">6 picks</span></header>
-  <div class="featured-grid"><article class="card featured-card">
-  <div class="card-top"><h3><a href="https://github.com/marceloasl99/cisco-c9200-ot-investigation-collector">cisco-c9200-ot-investigation-collector</a></h3><div class="badges"></div></div>
-  <p>Fast, read-only PowerShell collector for Cisco Catalyst 9200 OT network investigations covering health, logs, interfaces, VLANs, and traffic.</p>
-  <footer><span class="lang"><i style="background:#012456"></i>PowerShell</span><span class="stars">&#9733; 4</span></footer>
-</article><article class="card featured-card">
-  <div class="card-top"><h3><a href="https://github.com/marceloasl99/AcupunctureOS">AcupunctureOS</a></h3><div class="badges"></div></div>
-  <p>Gestão para consultório de acupuntura: agenda, pacientes, prontuário com IA, planos de tratamento, financeiro, fiscal (recibos/NFS-e). D    jango + Docker, acesso via VPN.</p>
-  <footer><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card featured-card">
-  <div class="card-top"><h3><a href="https://github.com/marceloasl99/agy-cli-toolbar">agy-cli-toolbar</a></h3><div class="badges"><a class="live" href="https://marceloasl99.github.io/astro-history/" target="_blank" rel="noopener">demo &#8599;</a></div></div>
-  <p>Adaptive 2-line status bar for Google Antigravity CLI (agy) in pure Python. Tracks live API costs ($), context caching, 20-block quota bars &amp; token speed.</p>
-  <footer><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card featured-card">
-  <div class="card-top"><h3><a href="https://github.com/marceloasl99/antigravity-api-dashboard">antigravity-api-dashboard</a></h3><div class="badges"></div></div>
-  <p>OpenAI-compliant API gateway and web dashboard for Google Antigravity CLI (agy) with warm process pooling, multi-account round-robin, and Gemini 3.8 Flash.</p>
-  <footer><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card featured-card">
-  <div class="card-top"><h3><a href="https://github.com/marceloasl99/arcade-retro-web">arcade-retro-web</a></h3><div class="badges"><a class="live" href="https://marceloasl99.github.io/arcade-retro-web/" target="_blank" rel="noopener">demo &#8599;</a></div></div>
-  <p>Authentic collection of 12 classic retro arcade games with CRT cabinet aesthetics, Web Audio API sound synthesis, and mobile touch controls.</p>
-  <footer><span class="lang"><i style="background:#f1e05a"></i>JavaScript</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card featured-card">
-  <div class="card-top"><h3><a href="https://github.com/marceloasl99/astro-history">astro-history</a></h3><div class="badges"><a class="live" href="https://marceloasl99.github.io/astro-history/" target="_blank" rel="noopener">demo &#8599;</a></div></div>
-  <p>Empirical, reproducible statistical research platform analyzing historical events against astronomical and planetary alignment datasets.</p>
-  <footer><span class="lang"><i style="background:#e34c26"></i>HTML</span><span class="stars">&#9733; 3</span></footer>
-</article></div>
-</section>
 <section id="ot" class="reveal">
-  <header class="sec-head"><h2><span class="num">01</span>IT/OT, Networks & Infrastructure</h2><p>Scanners, Cisco/FortiGate collectors, SCADA and PowerShell utilities for industrial networks.</p><span class="count">14 projects</span></header>
-  <div class="grid"><article class="card">
+  <header class="sec-head"><h2><span class="num">01</span><span data-en="IT/OT, Networks &amp; Infrastructure" data-pt="IT/OT, Redes e Infraestrutura">IT/OT, Networks &amp; Infrastructure</span></h2><p data-en="Scanners, Cisco/FortiGate collectors, SCADA and PowerShell utilities for industrial networks." data-pt="Scanners, coletores Cisco/FortiGate, SCADA e utilitários PowerShell para redes industriais.">Scanners, Cisco/FortiGate collectors, SCADA and PowerShell utilities for industrial networks.</p><span class="count"><span data-count-sec="ot">14</span> <span data-i18n="projects">projects</span></span></header>
+  <div class="grid"><article class="card" data-href="https://github.com/marceloasl99/cisco-c9200-ot-investigation-collector" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/cisco-c9200-ot-investigation-collector">cisco-c9200-ot-investigation-collector</a></h3><div class="badges"></div></div>
   <p>Fast, read-only PowerShell collector for Cisco Catalyst 9200 OT network investigations covering health, logs, interfaces, VLANs, and traffic.</p>
   <footer><span class="lang"><i style="background:#012456"></i>PowerShell</span><span class="stars">&#9733; 4</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"><span class="topic">catalyst-9200</span><span class="topic">cisco</span><span class="topic">cisco-ios</span><span class="topic">network-diagnostics</span><span class="topic">network-troubleshooting</span><span class="topic">ot-network</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-07-13 &middot; <span data-i18n="updated">Updated</span> 2026-11-06</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/Game-Respawn-Tracker" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/Game-Respawn-Tracker">Game-Respawn-Tracker</a></h3><div class="badges"></div></div>
   <p>Modern web application to manage boss, loot chest, and event respawn timers for online MMORPGs with real-time countdowns and logs.</p>
   <footer><span class="lang"><i style="background:#f1e05a"></i>JavaScript</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"><span class="topic">boss-tracker</span><span class="topic">countdown-timer</span><span class="topic">event-tracker</span><span class="topic">gaming-tool</span><span class="topic">mmorpg</span><span class="topic">mysql</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-07-13 &middot; <span data-i18n="updated">Updated</span> 2026-07-13</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/linux-homelab-dashboard" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/linux-homelab-dashboard">linux-homelab-dashboard</a></h3><div class="badges"></div></div>
   <p>Lightweight, zero-database server monitoring portal for Ubuntu, LXD containers, and Docker with real-time metrics, service catalog, and weather.</p>
   <footer><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"><span class="topic">dashboard</span><span class="topic">docker</span><span class="topic">flask</span><span class="topic">homelab</span><span class="topic">linux-monitoring</span><span class="topic">lxd</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-07-12 &middot; <span data-i18n="updated">Updated</span> 2026-07-21</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/Modbus-TCP-Server-Monitor" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/Modbus-TCP-Server-Monitor">Modbus-TCP-Server-Monitor</a></h3><div class="badges"></div></div>
   <p>Windows PowerShell Modbus TCP server GUI with real-time traffic monitoring, active-client statistics, RX/TX packet counters, and session logs.</p>
   <footer><span class="lang"><i style="background:#012456"></i>PowerShell</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"><span class="topic">industrial-automation</span><span class="topic">modbus</span><span class="topic">modbus-tcp</span><span class="topic">ot-network</span><span class="topic">plc</span><span class="topic">powershell</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-07-13 &middot; <span data-i18n="updated">Updated</span> 2026-10-30</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/ot-network-discovery" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/ot-network-discovery">ot-network-discovery</a></h3><div class="badges"></div></div>
   <p>Lightweight PowerShell utility for authorized IPv4 neighbor discovery and OT network inventory on Windows.</p>
   <footer><span class="lang"><i style="background:#012456"></i>PowerShell</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"><span class="topic">arp-scan</span><span class="topic">network-discovery</span><span class="topic">network-inventory</span><span class="topic">ot-network</span><span class="topic">powershell</span><span class="topic">subnet-scanner</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-07-12 &middot; <span data-i18n="updated">Updated</span> 2026-07-12</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/painel-salas-sinalizacao" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/painel-salas-sinalizacao">painel-salas-sinalizacao</a></h3><div class="badges"><a class="live" href="https://marceloasl99.github.io/painel-salas-sinalizacao/" target="_blank" rel="noopener">demo &#8599;</a></div></div>
   <p>Modernização Digital de Painéis e Sinalização das 4 Salas</p>
   <footer><span class="lang"><i style="background:#e34c26"></i>HTML</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-11-23 &middot; <span data-i18n="updated">Updated</span> 2026-11-23</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/php-port-scanner" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/php-port-scanner">php-port-scanner</a></h3><div class="badges"></div></div>
   <p>Lightweight, dependency-free TCP port scanner written in pure PHP for custom port ranges and service reachability testing.</p>
   <footer><span class="lang"><i style="background:#4F5D95"></i>PHP</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"><span class="topic">network-security</span><span class="topic">network-tools</span><span class="topic">php</span><span class="topic">port-scanner</span><span class="topic">sysadmin</span><span class="topic">tcp-scanner</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-07-13 &middot; <span data-i18n="updated">Updated</span> 2026-07-13</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/php-web-port-scanner" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/php-web-port-scanner">php-web-port-scanner</a></h3><div class="badges"></div></div>
   <p>Browser-based TCP port scanner built with PHP, offering a clean web interface to test remote host connectivity and open services.</p>
   <footer><span class="lang"><i style="background:#e34c26"></i>HTML</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"><span class="topic">cybersecurity</span><span class="topic">network-tool</span><span class="topic">php</span><span class="topic">port-scanner</span><span class="topic">sysadmin</span><span class="topic">web-scanner</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-07-13 &middot; <span data-i18n="updated">Updated</span> 2026-07-13</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/portscanner" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/portscanner">portscanner</a></h3><div class="badges"><a class="live" href="https://marceloasl99.github.io/portscanner/" target="_blank" rel="noopener">demo &#8599;</a></div></div>
   <p>Dual-mode network scanner: interactive web-based PHP remote port scanner and local PowerShell network, ports, firewall &amp; traffic inspector.</p>
   <footer><span class="lang"><i style="background:#012456"></i>PowerShell</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"><span class="topic">firewall</span><span class="topic">network-security</span><span class="topic">network-tools</span><span class="topic">php</span><span class="topic">port-scanner</span><span class="topic">powershell</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2024-01-30 &middot; <span data-i18n="updated">Updated</span> 2026-11-13</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/scan-it-ot-network" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/scan-it-ot-network">scan-it-ot-network</a></h3><div class="badges"><a class="live" href="https://marceloasl99.github.io/scan-it-ot-network/" target="_blank" rel="noopener">demo &#8599;</a></div></div>
   <p>Read-only PowerShell toolkit for Cisco switch &amp; FortiGate inventory across IT/OT industrial networks. Generates consolidated TXT reports and an interactive offline bilingual 2D topology map (HTML) — no in    stalls, Microsoft binaries only, Copilot-ready JSON for 3D refinement.</p>
   <footer><span class="lang"><i style="background:#012456"></i>PowerShell</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"><span class="topic">cisco</span><span class="topic">fortigate</span><span class="topic">html-report</span><span class="topic">industrial-network</span><span class="topic">it-ot</span><span class="topic">network-inventory</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-12-25 &middot; <span data-i18n="updated">Updated</span> 2026-12-26</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/universal-toolkit" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/universal-toolkit">universal-toolkit</a></h3><div class="badges"></div></div>
   <p>Comprehensive browser-based toolkit with 80+ offline tools across text, cryptography, finance, math, chemistry, networking, and Industry 4.0.</p>
   <footer><span class="lang"><i style="background:#f1e05a"></i>JavaScript</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"><span class="topic">converters</span><span class="topic">cryptography</span><span class="topic">cybersecurity</span><span class="topic">developer-tools</span><span class="topic">engineering-tools</span><span class="topic">glassmorphism</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-07-13 &middot; <span data-i18n="updated">Updated</span> 2026-07-13</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/windows-full-system-report" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/windows-full-system-report">windows-full-system-report</a></h3><div class="badges"></div></div>
   <p>Comprehensive PowerShell 5.1+ audit tool generating deep hardware, OS, networking, security, and diagnostic inventory reports.</p>
   <footer><span class="lang"><i style="background:#012456"></i>PowerShell</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"><span class="topic">diagnostic-tool</span><span class="topic">hardware-audit</span><span class="topic">powershell</span><span class="topic">security-audit</span><span class="topic">sysadmin</span><span class="topic">system-inventory</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-07-12 &middot; <span data-i18n="updated">Updated</span> 2026-07-12</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/scada-v6" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/scada-v6">scada-v6</a></h3><div class="badges"><span class="tag fork">fork</span></div></div>
   <p>Fork of Rapid SCADA v6: open-source industrial automation platform and core for supervisory control, telemetry, and IIoT systems.</p>
   <footer><span class="lang"><i style="background:#178600"></i>C#</span><span class="stars">&#9733; 2</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"><span class="topic">csharp</span><span class="topic">iiot</span><span class="topic">industrial-automation</span><span class="topic">plc</span><span class="topic">process-control</span><span class="topic">rapid-scada</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2025-05-29 &middot; <span data-i18n="updated">Updated</span> 2026-10-30</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/n8n-workflow-atendimento" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/n8n-workflow-atendimento">n8n-workflow-atendimento</a></h3><div class="badges"><a class="live" href="https://t.me/nondez26_bot" target="_blank" rel="noopener">demo &#8599;</a></div></div>
   <p>Bot de atendimento no Telegram com n8n gerado por código: RAG sobre base de conhecimento, suporte guiado, protocolos, fila e Data Tables. Projeto de aprendizado com dados 100% fictícios (operadora MatriX Celular).</p>
   <footer><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="stars">&#9733; 1</span></footer>
+  <div class="more"><div class="more-row"><span class="topic">chatbot</span><span class="topic">customer-service</span><span class="topic">learning-project</span><span class="topic">llm</span><span class="topic">n8n</span><span class="topic">n8n-workflow</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2027-01-01 &middot; <span data-i18n="updated">Updated</span> 2027-01-01</div></div>
 </article></div>
 </section><section id="ai" class="reveal">
-  <header class="sec-head"><h2><span class="num">02</span>AI & Generative AI</h2><p>LLMs, RAG, agents, n8n workflows, OCR pipelines, generative media and AI-powered apps.</p><span class="count">11 projects</span></header>
-  <div class="grid"><article class="card">
+  <header class="sec-head"><h2><span class="num">02</span><span data-en="AI &amp; Generative AI" data-pt="IA e IA Generativa">AI &amp; Generative AI</span></h2><p data-en="LLMs, RAG, agents, n8n workflows, OCR pipelines, generative media and AI-powered apps." data-pt="LLMs, RAG, agentes, workflows n8n, pipelines de OCR, mídia generativa e apps com IA.">LLMs, RAG, agents, n8n workflows, OCR pipelines, generative media and AI-powered apps.</p><span class="count"><span data-count-sec="ai">6</span> <span data-i18n="projects">projects</span></span></header>
+  <div class="grid"><article class="card" data-href="https://github.com/marceloasl99/AcupunctureOS" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/AcupunctureOS">AcupunctureOS</a></h3><div class="badges"></div></div>
   <p>Gestão para consultório de acupuntura: agenda, pacientes, prontuário com IA, planos de tratamento, financeiro, fiscal (recibos/NFS-e). D    jango + Docker, acesso via VPN.</p>
   <footer><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
-  <div class="card-top"><h3><a href="https://github.com/marceloasl99/antigravity-api-dashboard">antigravity-api-dashboard</a></h3><div class="badges"></div></div>
-  <p>OpenAI-compliant API gateway and web dashboard for Google Antigravity CLI (agy) with warm process pooling, multi-account round-robin, and Gemini 3.8 Flash.</p>
-  <footer><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
-  <div class="card-top"><h3><a href="https://github.com/marceloasl99/canonical-rag">canonical-rag</a></h3><div class="badges"></div></div>
-  <p>Ultra-lightweight (~40MB RAM), Zero-GPU Two-Stage RAG engine powered by SQLite FTS5, local FlashRank cross-encoder, and semantic caching.</p>
-  <footer><span class="lang"><i style="background:#e34c26"></i>HTML</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
-  <div class="card-top"><h3><a href="https://github.com/marceloasl99/local-doc-consolidator">local-doc-consolidator</a></h3><div class="badges"></div></div>
-  <p>100% offline local enterprise document consolidator &amp; multi-format OCR indexer (PDF, Word, Excel, PPTX, Images) designed for Microsoft 365 Copilot.</p>
-  <footer><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
-  <div class="card-top"><h3><a href="https://github.com/marceloasl99/local-llm">local-llm</a></h3><div class="badges"></div></div>
-  <p>Cross-platform terminal launcher (Windows, Linux &amp; macOS) for local GGUF LLMs with llama.cpp — responsive TUI with 8 themes, / autocomplete, auto CPU/Metal/Vulkan/CUDA tuning, Web UI, Local API &amp; 5-prompt model benchmark.</p>
-  <footer><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
-  <div class="card-top"><h3><a href="https://github.com/marceloasl99/dio-app-exemplo">dio-app-exemplo</a></h3><div class="badges"><a class="live" href="https://marceloasl99.github.io/dio-app-exemplo/" target="_blank" rel="noopener">demo &#8599;</a></div></div>
-  <p>Entrega DIO: app financeiro em React/TypeScript com chat MatriX IA, histórico fictício local (6 contas, 24 meses) e consulta sob demanda à Plaid Sandbox via Supabase Edge Function — credenciais nunca expostas no navegador. MCPs Pluggy/Plaid usados apenas no desenvolvimento; frontend publicado no GitHub Pages.</p>
-  <footer><span class="lang"><i style="background:#3178c6"></i>TypeScript</span><span class="stars">&#9733; 1</span></footer>
-</article><article class="card">
-  <div class="card-top"><h3><a href="https://github.com/marceloasl99/dio-lab-vibe-coding-app-financas">dio-lab-vibe-coding-app-financas</a></h3><div class="badges"><a class="live" href="https://marceloasl99.github.io/dio-lab-vibe-coding-app-financas/" target="_blank" rel="noopener">demo &#8599;</a></div></div>
-  <p>App de finanças pessoais por conversa em linguagem natural — Protótipo React/TS do desafio DIO Vibe Coding, com parser PT-BR determinístico e deploy no GitHub Pages.</p>
-  <footer><span class="lang"><i style="background:#3178c6"></i>TypeScript</span><span class="stars">&#9733; 1</span></footer>
-</article><article class="card">
-  <div class="card-top"><h3><a href="https://github.com/marceloasl99/dio-notebook-llm">dio-notebook-llm</a></h3><div class="badges"><a class="live" href="https://notebook.google.com/notebook/840d41cc-2d07-4542-832a-0d245c755906?authuser=1" target="_blank" rel="noopener">demo &#8599;</a></div></div>
-  <p>Segundo cérebro sobre IA Generativa e LLMs no Gemini</p>
-  <footer><span class="stars">&#9733; 1</span></footer>
-</article><article class="card">
-  <div class="card-top"><h3><a href="https://github.com/marceloasl99/dio-podcast-ia">dio-podcast-ia</a></h3><div class="badges"><a class="live" href="https://marceloasl99.github.io/dio-podcast-ia/" target="_blank" rel="noopener">demo &#8599;</a></div></div>
-  <p>Podcast &quot;Commit na Carreira&quot; — episódio sobre portfólio e entrevistas criado 100% com IA: roteiro via ChatG    PT, voz via ElevenLabs, capa via Gemini e edição via ffmpeg. Prompts e processo documentados. Entrega do de    safio DIO.</p>
-  <footer><span class="lang"><i style="background:#e34c26"></i>HTML</span><span class="stars">&#9733; 1</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"><span class="topic">acupuncture</span><span class="topic">clinic-management</span><span class="topic">django</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-12-19 &middot; <span data-i18n="updated">Updated</span> 2026-12-23</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/agy-cli-toolbar" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/agy-cli-toolbar">agy-cli-toolbar</a></h3><div class="badges"><a class="live" href="https://marceloasl99.github.io/astro-history/" target="_blank" rel="noopener">demo &#8599;</a></div></div>
   <p>Adaptive 2-line status bar for Google Antigravity CLI (agy) in pure Python. Tracks live API costs ($), context caching, 20-block quota bars &amp; token speed.</p>
   <footer><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
-  <div class="card-top"><h3><a href="https://github.com/marceloasl99/deteccao-anomalias-transacoes">deteccao-anomalias-transacoes</a></h3><div class="badges"></div></div>
-  <p>Desafio DIO - deteccao de anomalias em transacoes (fraude cartao de credito)</p>
-  <footer><span class="lang"><i style="background:#DA5B0B"></i>Jupyter Notebook</span><span class="stars">&#9733; 1</span></footer>
+  <div class="more"><div class="more-row"><span class="topic">agy</span><span class="topic">antigravity</span><span class="topic">antigravity-cli</span><span class="topic">cli</span><span class="topic">developer-tools</span><span class="topic">devtools</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-11-01 &middot; <span data-i18n="updated">Updated</span> 2026-11-22</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/antigravity-api-dashboard" tabindex="0" role="link">
+  <div class="card-top"><h3><a href="https://github.com/marceloasl99/antigravity-api-dashboard">antigravity-api-dashboard</a></h3><div class="badges"></div></div>
+  <p>OpenAI-compliant API gateway and web dashboard for Google Antigravity CLI (agy) with warm process pooling, multi-account round-robin, and Gemini 3.8 Flash.</p>
+  <footer><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="stars">&#9733; 3</span></footer>
+  <div class="more"><div class="more-row"><span class="topic">agy</span><span class="topic">ai-tools</span><span class="topic">antigravity</span><span class="topic">api-gateway</span><span class="topic">flask</span><span class="topic">gemini-api</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-09-27 &middot; <span data-i18n="updated">Updated</span> 2026-11-17</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/canonical-rag" tabindex="0" role="link">
+  <div class="card-top"><h3><a href="https://github.com/marceloasl99/canonical-rag">canonical-rag</a></h3><div class="badges"></div></div>
+  <p>Ultra-lightweight (~40MB RAM), Zero-GPU Two-Stage RAG engine powered by SQLite FTS5, local FlashRank cross-encoder, and semantic caching.</p>
+  <footer><span class="lang"><i style="background:#e34c26"></i>HTML</span><span class="stars">&#9733; 3</span></footer>
+  <div class="more"><div class="more-row"><span class="topic">fastapi</span><span class="topic">flashrank</span><span class="topic">llm-cost-reduction</span><span class="topic">nlp</span><span class="topic">python</span><span class="topic">rag</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-10-31 &middot; <span data-i18n="updated">Updated</span> 2026-11-01</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/local-doc-consolidator" tabindex="0" role="link">
+  <div class="card-top"><h3><a href="https://github.com/marceloasl99/local-doc-consolidator">local-doc-consolidator</a></h3><div class="badges"></div></div>
+  <p>100% offline local enterprise document consolidator &amp; multi-format OCR indexer (PDF, Word, Excel, PPTX, Images) designed for Microsoft 365 Copilot.</p>
+  <footer><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="stars">&#9733; 3</span></footer>
+  <div class="more"><div class="more-row"><span class="topic">copilot</span><span class="topic">document-management</span><span class="topic">docx</span><span class="topic">knowledge-base</span><span class="topic">markdown</span><span class="topic">microsoft-copilot</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-11-14 &middot; <span data-i18n="updated">Updated</span> 2026-11-16</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/local-llm" tabindex="0" role="link">
+  <div class="card-top"><h3><a href="https://github.com/marceloasl99/local-llm">local-llm</a></h3><div class="badges"></div></div>
+  <p>Cross-platform terminal launcher (Windows, Linux &amp; macOS) for local GGUF LLMs with llama.cpp — responsive TUI with 8 themes, / autocomplete, auto CPU/Metal/Vulkan/CUDA tuning, Web UI, Local API &amp; 5-prompt model benchmark.</p>
+  <footer><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="stars">&#9733; 3</span></footer>
+  <div class="more"><div class="more-row"><span class="topic">gguf</span><span class="topic">llama-cpp</span><span class="topic">llm</span><span class="topic">local-llm</span><span class="topic">offline-ai</span><span class="topic">uncensored-llm-2026</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-12-26 &middot; <span data-i18n="updated">Updated</span> 2026-12-26</div></div>
 </article></div>
 </section><section id="apps" class="reveal">
-  <header class="sec-head"><h2><span class="num">03</span>Web Apps & Tools</h2><p>Calculators, offline toolkits, games, dashboards and published apps.</p><span class="count">21 projects</span></header>
-  <div class="grid"><article class="card">
+  <header class="sec-head"><h2><span class="num">03</span><span data-en="Web Apps &amp; Tools" data-pt="Apps e Ferramentas Web">Web Apps &amp; Tools</span></h2><p data-en="Calculators, offline toolkits, games, dashboards and published apps." data-pt="Calculadoras, toolkits offline, jogos, dashboards e apps publicados.">Calculators, offline toolkits, games, dashboards and published apps.</p><span class="count"><span data-count-sec="apps">19</span> <span data-i18n="projects">projects</span></span></header>
+  <div class="grid"><article class="card" data-href="https://github.com/marceloasl99/arcade-retro-web" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/arcade-retro-web">arcade-retro-web</a></h3><div class="badges"><a class="live" href="https://marceloasl99.github.io/arcade-retro-web/" target="_blank" rel="noopener">demo &#8599;</a></div></div>
   <p>Authentic collection of 12 classic retro arcade games with CRT cabinet aesthetics, Web Audio API sound synthesis, and mobile touch controls.</p>
   <footer><span class="lang"><i style="background:#f1e05a"></i>JavaScript</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"><span class="topic">arcade</span><span class="topic">canvas</span><span class="topic">games-collection</span><span class="topic">pacman</span><span class="topic">pinball</span><span class="topic">retro-games</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-10-15 &middot; <span data-i18n="updated">Updated</span> 2026-11-07</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/astro-history" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/astro-history">astro-history</a></h3><div class="badges"><a class="live" href="https://marceloasl99.github.io/astro-history/" target="_blank" rel="noopener">demo &#8599;</a></div></div>
   <p>Empirical, reproducible statistical research platform analyzing historical events against astronomical and planetary alignment datasets.</p>
   <footer><span class="lang"><i style="background:#e34c26"></i>HTML</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"><span class="topic">astronomy</span><span class="topic">data-science</span><span class="topic">ephemeris</span><span class="topic">historical-data</span><span class="topic">planetary-data</span><span class="topic">python</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-10-29 &middot; <span data-i18n="updated">Updated</span> 2026-11-07</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/bible-code" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/bible-code">bible-code</a></h3><div class="badges"></div></div>
   <p>Reproducible statistical analysis and Equidistant Letter Sequence (ELS) search engine across the Hebrew Torah with IID, Block, and Markov null models.</p>
   <footer><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"><span class="topic">bible-code</span><span class="topic">computational-linguistics</span><span class="topic">data-science</span><span class="topic">els</span><span class="topic">hebrew-nlp</span><span class="topic">monte-carlo</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-10-25 &middot; <span data-i18n="updated">Updated</span> 2026-10-25</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/blackjack" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/blackjack">blackjack</a></h3><div class="badges"></div></div>
   <p>Classic casino Blackjack game with responsive interface, virtual bankroll management, and dual local/shared PHP file-based leaderboard.</p>
   <footer><span class="lang"><i style="background:#e34c26"></i>HTML</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"><span class="topic">blackjack</span><span class="topic">card-game</span><span class="topic">casino</span><span class="topic">html5-game</span><span class="topic">php</span><span class="topic">retro-games</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2024-01-30 &middot; <span data-i18n="updated">Updated</span> 2026-07-12</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/brasileirao-rebaixamento-2026" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/brasileirao-rebaixamento-2026">brasileirao-rebaixamento-2026</a></h3><div class="badges"><a class="live" href="https://marceloasl99.github.io/brasileirao-rebaixamento-2026/" target="_blank" rel="noopener">demo &#8599;</a></div></div>
   <p>Simulador de Rebaixamento do Brasileirão 2026 com modelo estocástico calibrado, simulação Monte Carlo e interface interativa de palpites.</p>
   <footer><span class="lang"><i style="background:#e34c26"></i>HTML</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-11-02 &middot; <span data-i18n="updated">Updated</span> 2026-11-30</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/calculator" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/calculator">calculator</a></h3><div class="badges"><a class="live" href="https://marceloasl99.github.io/calculator/" target="_blank" rel="noopener">demo &#8599;</a></div></div>
   <p>High-precision scientific web calculator with function plotter, finance lab, CIDR subnet calculator, physical constants, and 10 custom themes.</p>
   <footer><span class="lang"><i style="background:#e34c26"></i>HTML</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"><span class="topic">calculator</span><span class="topic">cidr-calculator</span><span class="topic">finance</span><span class="topic">function-plotter</span><span class="topic">math-engine</span><span class="topic">pwa</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-10-15 &middot; <span data-i18n="updated">Updated</span> 2026-10-16</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/cyber-bbs" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/cyber-bbs">cyber-bbs</a></h3><div class="badges"><a class="live" href="https://marceloasl99.github.io/cyber-bbs/" target="_blank" rel="noopener">demo &#8599;</a></div></div>
   <p>Retro 1990s BBS simulator for the modern web with ANSI terminal, live news, weather, GitHub, Netmail, games, files, and offline-first data.</p>
   <footer><span class="lang"><i style="background:#e34c26"></i>HTML</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"><span class="topic">ansi</span><span class="topic">bbs</span><span class="topic">browser-game</span><span class="topic">cp437</span><span class="topic">cyberpunk</span><span class="topic">github-api</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-11-14 &middot; <span data-i18n="updated">Updated</span> 2026-12-26</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/dashboard-financeiro" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/dashboard-financeiro">dashboard-financeiro</a></h3><div class="badges"><a class="live" href="https://marceloasl99.github.io/dashboard-financeiro/" target="_blank" rel="noopener">demo &#8599;</a></div></div>
   <p>Personal finance control system running on Ubuntu/nginx: multi-account tracking, credit cards, recurring expenses, cash flow, and statement import.</p>
   <footer><span class="lang"><i style="background:#f1e05a"></i>JavaScript</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"><span class="topic">accounting</span><span class="topic">budget-tracker</span><span class="topic">cash-flow</span><span class="topic">financial-dashboard</span><span class="topic">homelab</span><span class="topic">personal-finance</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-07-12 &middot; <span data-i18n="updated">Updated</span> 2026-11-13</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/football-manager" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/football-manager">football-manager</a></h3><div class="badges"><a class="live" href="https://marceloasl99.github.io/football-manager/" target="_blank" rel="noopener">demo &#8599;</a></div></div>
   <p>Tactical football management simulation game with squad management, match simulation engine, player transfers, and league championship tables.</p>
   <footer><span class="lang"><i style="background:#e34c26"></i>HTML</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"><span class="topic">football-manager</span><span class="topic">game-dev</span><span class="topic">javascript</span><span class="topic">simulation</span><span class="topic">soccer-simulation</span><span class="topic">sports-game</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-10-24 &middot; <span data-i18n="updated">Updated</span> 2026-11-02</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/football-manager-en" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/football-manager-en">football-manager-en</a></h3><div class="badges"><a class="live" href="https://marceloasl99.github.io/football-manager-en/" target="_blank" rel="noopener">demo &#8599;</a></div></div>
   <p>A fast, deep, retro-modern European football management simulation running entirely in the browser with PWA support: England, Spain, Germany, Italy, and UEFA Champions League.</p>
   <footer><span class="lang"><i style="background:#e34c26"></i>HTML</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"><span class="topic">browser-game</span><span class="topic">champions-league</span><span class="topic">champions-league-stream</span><span class="topic">football-manager</span><span class="topic">pwa</span><span class="topic">soccer-manager</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-11-02 &middot; <span data-i18n="updated">Updated</span> 2026-11-02</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/industrial-toolkit" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/industrial-toolkit">industrial-toolkit</a></h3><div class="badges"></div></div>
   <p>Offline-first suite of 52 practical converters, calculators, and diagnostic tools for IT, OT, IoT, cybersecurity, and Industry 4.0.</p>
   <footer><span class="lang"><i style="background:#f1e05a"></i>JavaScript</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
-  <div class="card-top"><h3><a href="https://github.com/marceloasl99/marceloasl99">marceloasl99</a></h3><div class="badges"></div></div>
-  <p>Special GitHub profile README repository highlighting open-source projects, automation tools, and developer portfolio.</p>
-  <footer><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"><span class="topic">cybersecurity</span><span class="topic">engineering-tools</span><span class="topic">industrial-automation</span><span class="topic">industry-4-0</span><span class="topic">iot</span><span class="topic">offline-first</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-07-13 &middot; <span data-i18n="updated">Updated</span> 2026-10-30</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/PsiqueOS" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/PsiqueOS">PsiqueOS</a></h3><div class="badges"></div></div>
   <p>Open-source project on GitHub.</p>
   <footer><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-12-23 &middot; <span data-i18n="updated">Updated</span> 2026-12-23</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/radar-imoveis" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/radar-imoveis">radar-imoveis</a></h3><div class="badges"></div></div>
   <p>Real estate data pipeline and opportunity scoring engine for scraping, cleaning, deduplicating, and analyzing property listings in Sao Paulo.</p>
   <footer><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"><span class="topic">alembic</span><span class="topic">data-analysis</span><span class="topic">data-pipeline</span><span class="topic">opportunity-scoring</span><span class="topic">python</span><span class="topic">real-estate</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-10-30 &middot; <span data-i18n="updated">Updated</span> 2026-12-26</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/sorteio" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/sorteio">sorteio</a></h3><div class="badges"></div></div>
   <p>Lightweight and customizable random raffle, sweepstakes, and lucky draw application with animated results and duplicate prevention.</p>
   <footer><span class="lang"><i style="background:#e34c26"></i>HTML</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"><span class="topic">giveaway</span><span class="topic">javascript</span><span class="topic">lottery</span><span class="topic">raffle</span><span class="topic">random-picker</span><span class="topic">sweepstakes</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-07-12 &middot; <span data-i18n="updated">Updated</span> 2026-07-12</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/spawn-chrono" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/spawn-chrono">spawn-chrono</a></h3><div class="badges"></div></div>
   <p>Universal single-screen MMORPG respawn HUD and boss kill tracker with high-precision cooldown timers, synthesized Web Audio chimes, and zero scroll.</p>
   <footer><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"><span class="topic">boss-tracker</span><span class="topic">countdown-timer</span><span class="topic">gaming-hud</span><span class="topic">mmorpg</span><span class="topic">ragnarok</span><span class="topic">respawn-timer</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-10-17 &middot; <span data-i18n="updated">Updated</span> 2026-10-17</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/universal-text-converter" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/universal-text-converter">universal-text-converter</a></h3><div class="badges"><a class="live" href="https://marceloasl99.github.io/universal-text-converter/" target="_blank" rel="noopener">demo &#8599;</a></div></div>
   <p>Modern browser-based text conversion suite with glassmorphism UI: binary, hex, Base64, cryptographic hashing, and developer utilities.</p>
   <footer><span class="lang"><i style="background:#f1e05a"></i>JavaScript</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"><span class="topic">base64</span><span class="topic">cryptography</span><span class="topic">developer-tools</span><span class="topic">glassmorphism</span><span class="topic">hash-generator</span><span class="topic">offline-first</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-07-13 &middot; <span data-i18n="updated">Updated</span> 2026-07-13</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/universal-toolkit-2" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/universal-toolkit-2">universal-toolkit-2</a></h3><div class="badges"></div></div>
   <p>Searchable browser-based engineering suite with 90+ offline utilities covering conversion, math, finance, IT/OT, and cybersecurity.</p>
   <footer><span class="lang"><i style="background:#e34c26"></i>HTML</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"><span class="topic">converters</span><span class="topic">cybersecurity</span><span class="topic">developer-tools</span><span class="topic">engineering-tools</span><span class="topic">math-tools</span><span class="topic">offline-first</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-07-13 &middot; <span data-i18n="updated">Updated</span> 2026-07-13</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/wearos-gym-app" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/wearos-gym-app">wearos-gym-app</a></h3><div class="badges"></div></div>
   <p>Gym Control é um app para o relógio, pensado para funcionar sozinho, sem celular. Você toca em INICIAR TREINO, faz as séries e o relógio conta as repetições pelo movimento do braço. Entre as séries, ele mostra o tempo de descanso.</p>
   <footer><span class="lang"><i style="background:#A97BFF"></i>Kotlin</span><span class="stars">&#9733; 3</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-12-15 &middot; <span data-i18n="updated">Updated</span> 2026-12-23</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/mega-sena" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/mega-sena">mega-sena</a></h3><div class="badges"><a class="live" href="https://marceloasl99.github.io/mega-sena/" target="_blank" rel="noopener">demo &#8599;</a></div></div>
   <p>Análise estatística, simulador e planejador de bolões para a Mega-Sena — app web standalone + dashboard Streamlit + pipeline Python com dados oficiais CAIXA</p>
   <footer><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="stars">&#9733; 2</span></footer>
-</article><article class="card">
-  <div class="card-top"><h3><a href="https://github.com/marceloasl99/dio-meus-desafios-criativos">dio-meus-desafios-criativos</a></h3><div class="badges"></div></div>
-  <p>Open-source project on GitHub.</p>
-  <footer><span class="stars">&#9733; 1</span></footer>
+  <div class="more"><div class="more-row"><span class="topic">estatistica</span><span class="topic">github-pages</span><span class="topic">loteria</span><span class="topic">megasena</span><span class="topic">python</span><span class="topic">streamlit</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-12-29 &middot; <span data-i18n="updated">Updated</span> 2026-12-30</div></div>
 </article></div>
 </section><section id="cursos" class="reveal">
-  <header class="sec-head"><h2><span class="num">04</span>Audio Language Courses</h2><p>Open English and Spanish audio courses for IT/OT professionals — 100% completed.</p><span class="count">2 projects</span></header>
-  <div class="grid"><article class="card">
+  <header class="sec-head"><h2><span class="num">04</span><span data-en="Audio Language Courses" data-pt="Cursos de Idiomas em Áudio">Audio Language Courses</span></h2><p data-en="Open English and Spanish audio courses for IT/OT professionals — 100% completed." data-pt="Cursos abertos de inglês e espanhol em áudio para profissionais de IT/OT — 100% concluídos.">Open English and Spanish audio courses for IT/OT professionals — 100% completed.</p><span class="count"><span data-count-sec="cursos">2</span> <span data-i18n="projects">projects</span></span></header>
+  <div class="grid"><article class="card" data-href="https://github.com/marceloasl99/espanhol-aulas-para-it" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/espanhol-aulas-para-it">espanhol-aulas-para-it</a></h3><div class="badges"><a class="live" href="https://marceloasl99.github.io/espanhol-aulas-para-it/" target="_blank" rel="noopener">demo &#8599;</a></div></div>
   <p>Curso aberto de espanhol em áudio para brasileiros de IT/OT (120 aulas, ~35h). Foco em espanhol da Argentina (80%) e Espanha (20%), com player web responsivo e vozes geradas por Qwen3-TTS e Kokoro no Kaggle.</p>
   <footer><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="stars">&#9733; 1</span></footer>
-</article><article class="card">
+  <div class="more"><div class="more-row"><span class="topic">argentina</span><span class="topic">audio-course</span><span class="topic">cybersecurity</span><span class="topic">espanhol</span><span class="topic">github-pages</span><span class="topic">it-ot</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2027-01-01 &middot; <span data-i18n="updated">Updated</span> 2027-01-01</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/ingles-aulas-para-it" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/ingles-aulas-para-it">ingles-aulas-para-it</a></h3><div class="badges"><a class="live" href="https://marceloasl99.github.io/ingles-aulas-para-it/" target="_blank" rel="noopener">demo &#8599;</a></div></div>
   <p>Curso aberto de inglês avançado (B2+/C1-C2) em áudio para brasileiros de IT/OT, IA e liderança (100 aulas, ~29h). Foco em inglês americano (80%) e britânico (20%), com player web responsivo e vozes geradas por Qwen3-TTS e Kokoro no Kaggle.</p>
   <footer><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="stars">&#9733; 1</span></footer>
+  <div class="more"><div class="more-row"><span class="topic">ai-governance</span><span class="topic">american-english</span><span class="topic">audio-course</span><span class="topic">british-english</span><span class="topic">cybersecurity</span><span class="topic">english-course</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2027-01-01 &middot; <span data-i18n="updated">Updated</span> 2027-01-01</div></div>
 </article></div>
 </section>
 </main>
@@ -429,45 +432,83 @@ footer.site { border-top:1px solid var(--border); margin-top:80px; background:li
     <div class="foot-grid">
       <div>
         <h4>Marcelo Lopes</h4>
-        <p>Tech lover e production engineer. Automação industrial, redes IT/OT e IA generativa — tudo documentado e open source.</p>
+        <p data-en="Tech lover and production engineer. Industrial automation, IT/OT networks and generative AI — all documented and open source." data-pt="Tech lover e production engineer. Automação industrial, redes IT/OT e IA generativa — tudo documentado e open source.">Tech lover and production engineer. Industrial automation, IT/OT networks and generative AI — all documented and open source.</p>
       </div>
       <div>
-        <h4>Explore</h4>
+        <h4 data-i18n="footExplore">Explore</h4>
         <ul>
-          <li><a href="#featured">Featured</a></li>
-          <li><a href="#ot">IT/OT &amp; Networks</a></li>
-          <li><a href="#ai">AI &amp; GenAI</a></li>
-          <li><a href="#apps">Apps &amp; Tools</a></li>
-          <li><a href="#cursos">Courses</a></li>
+          <li><a href="#ot" data-i18n="navOT">IT/OT &amp; Networks</a></li>
+          <li><a href="#ai" data-i18n="navAI">AI &amp; GenAI</a></li>
+          <li><a href="#apps" data-i18n="navApps">Apps &amp; Tools</a></li>
+          <li><a href="#cursos" data-i18n="navCursos">Courses</a></li>
         </ul>
       </div>
       <div>
-        <h4>Location</h4>
-        <div class="loc-item"><span class="ico">&#128205;</span><div><strong>Based in</strong><br>São Paulo, SP — Brasil</div></div>
-        <div class="loc-item"><span class="ico">&#127470;&#127466;</span><div><strong>Naturalidade</strong><br>Brasil &middot; Itália</div></div>
+        <h4 data-i18n="footLocation">Location</h4>
+        <div class="loc-item"><span class="ico">&#128205;</span><div><strong data-i18n="footBased">Based in</strong><br><span data-en="São Paulo, SP — Brazil" data-pt="São Paulo, SP — Brasil">São Paulo, SP — Brazil</span></div></div>
+        <div class="loc-item"><span class="ico">&#127470;&#127466;</span><div><strong data-i18n="footNat">Naturalidade</strong><br><span data-en="Brazil · Italy" data-pt="Brasil · Itália">Brazil · Italy</span></div></div>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h4 data-i18n="footContact">Contact</h4>
         <ul>
           <li><a href="https://github.com/marceloasl99" target="_blank" rel="noopener">github.com/marceloasl99</a></li>
           <li><a href="https://www.linkedin.com/in/marcelo-as-lopes" target="_blank" rel="noopener">linkedin.com/in/marcelo-as-lopes</a></li>
         </ul>
       </div>
     </div>
-    <div class="foot-bottom">&copy; 2027 Marcelo Lopes &middot; Built with plain HTML &amp; CSS &middot; <a href="https://github.com/marceloasl99/marceloasl99.github.io">source</a></div>
+    <div class="foot-bottom">&copy; 2027 Marcelo Lopes &middot; <span data-en="Built with plain HTML, CSS & JS" data-pt="Feito com HTML, CSS e JS puros">Built with plain HTML, CSS & JS</span> &middot; <a href="https://github.com/marceloasl99/marceloasl99.github.io">source</a></div>
   </div>
 </footer>
 <script>
+// ===== i18n =====
+const I18N = {
+  en: { yearsIT:'years in IT', projects:'projects', stars:'stars', aiProjects:'AI projects',
+        ctaRepos:'View repositories', ctaProfile:'GitHub profile',
+        navOT:'IT/OT & Networks', navAI:'AI & GenAI', navApps:'Apps & Tools', navCursos:'Courses',
+        footExplore:'Explore', footLocation:'Location', footBased:'Based in', footNat:'Naturalidade', footContact:'Contact',
+        created:'Created', updated:'Updated' },
+  pt: { yearsIT:'anos em TI', projects:'projetos', stars:'estrelas', aiProjects:'projetos de IA',
+        ctaRepos:'Ver repositórios', ctaProfile:'Perfil no GitHub',
+        navOT:'IT/OT e Redes', navAI:'IA e GenAI', navApps:'Apps e Ferramentas', navCursos:'Cursos',
+        footExplore:'Explorar', footLocation:'Localização', footBased:'Baseado em', footNat:'Naturalidade', footContact:'Contato',
+        created:'Criado', updated:'Atualizado' }
+};
+let lang = localStorage.getItem('lang') || 'en';
+function applyLang(l) {
+  lang = l; localStorage.setItem('lang', l);
+  document.documentElement.lang = l === 'pt' ? 'pt-BR' : 'en';
+  document.querySelectorAll('[data-i18n]').forEach(el => { const v = I18N[l][el.dataset.i18n]; if (v) el.textContent = v; });
+  document.querySelectorAll('[data-en][data-pt]').forEach(el => { el.textContent = el.dataset[l]; });
+  document.getElementById('langBtn').textContent = l === 'pt' ? 'EN' : 'PT';
+}
+document.getElementById('langBtn').addEventListener('click', () => applyLang(lang === 'pt' ? 'en' : 'pt'));
+applyLang(lang);
+
+// ===== theme =====
+const THEME_KEY = 'theme';
+function setTheme(t, save) {
+  document.documentElement.dataset.theme = t;
+  document.getElementById('themeBtn').innerHTML = t === 'light' ? '&#9788;' : '&#9790;';
+  if (save) localStorage.setItem(THEME_KEY, t);
+}
+const saved = localStorage.getItem(THEME_KEY);
+setTheme(saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'), false);
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const cur = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  setTheme(cur, true);
+});
+
+// ===== reveal =====
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold:.08 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-// scroll progress
+// ===== scroll progress =====
 addEventListener('scroll', () => {
   const h = document.documentElement;
   document.getElementById('progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
 }, { passive:true });
 
-// count-up stats
+// ===== count-up =====
 const cio = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   const el = e.target, target = +el.dataset.count, suffix = el.dataset.suffix || '';
@@ -481,12 +522,21 @@ const cio = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold:.6 });
 document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
 
-// card spotlight
-document.querySelectorAll('.card').forEach(c => c.addEventListener('mousemove', e => {
-  const r = c.getBoundingClientRect();
-  c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-  c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-}));
+// ===== card spotlight + click =====
+document.querySelectorAll('.card').forEach(c => {
+  c.addEventListener('mousemove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+  c.addEventListener('click', e => {
+    if (e.target.closest('a')) return;
+    location.href = c.dataset.href;
+  });
+  c.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.target.closest('a')) location.href = c.dataset.href;
+  });
+});
 </script>
 </body>
 </html>
