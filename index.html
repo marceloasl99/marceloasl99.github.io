@@ -83,7 +83,7 @@ h1 .grad { background:linear-gradient(90deg,var(--accent),var(--accent2)); -webk
 .stat b { display:block; font-family:'Space Grotesk'; font-size:1.45rem; background:linear-gradient(180deg,var(--text),var(--accent)); -webkit-background-clip:text; background-clip:text; color:transparent; }
 .stat span { font-size:.75rem; color:var(--muted); text-transform:uppercase; letter-spacing:.09em; }
 .cta { margin:0; display:flex; justify-content:flex-start; gap:10px; flex-wrap:wrap; }
-.cta a { display:inline-flex; align-items:center; gap:8px; text-decoration:none; padding:9px 20px; border-radius:999px; font-weight:500; font-size:.88rem; transition:.25s; border:1px solid var(--border); color:var(--text); background:var(--card); }
+.cta a { flex:1; min-width:0; justify-content:center; display:inline-flex; align-items:center; gap:8px; text-decoration:none; padding:9px 20px; border-radius:999px; font-weight:500; font-size:.88rem; transition:.25s; border:1px solid var(--border); color:var(--text); background:var(--card); white-space:nowrap; }
 .cta a svg { width:15px; height:15px; flex-shrink:0; }
 .cta a:hover { border-color:var(--accent); transform:translateY(-2px); box-shadow:0 8px 24px color-mix(in srgb, var(--accent) 15%, transparent); }
 .cta a.primary { background:linear-gradient(135deg,#1f6feb,#388bfd); border-color:transparent; color:#fff; }
@@ -205,8 +205,8 @@ footer.site { border-top:1px solid var(--border); margin-top:52px; background:li
       <p class="tagline" data-en="From industrial automation and IT/OT networks to generative AI — I build practical, lightweight, well-documented open-source tools." data-pt="Da automação industrial e redes IT/OT à IA generativa — construo ferramentas open source práticas, leves e bem documentadas.">From industrial automation and IT/OT networks to generative AI — I build practical, lightweight, well-documented open-source tools.</p>
       <div class="stats">
         <div class="stat"><b data-count="30" data-suffix="+">0</b><span data-i18n="yearsIT">years in IT</span></div>
-        <div class="stat"><b data-count="41">0</b><span data-i18n="projects">projects</span></div>
-        <div class="stat"><b data-count="116">0</b><span data-i18n="stars">stars</span></div>
+        <div class="stat"><b data-count="42">0</b><span data-i18n="projects">projects</span></div>
+        <div class="stat"><b data-count="117">0</b><span data-i18n="stars">stars</span></div>
         <div class="stat"><b data-count="6">0</b><span data-i18n="aiProjects">AI projects</span></div>
       </div>
       <div class="cta">
@@ -353,8 +353,13 @@ footer.site { border-top:1px solid var(--border); margin-top:52px; background:li
   <div class="more"><div class="more-row"><span class="topic">chatbot</span><span class="topic">customer-service</span><span class="topic">learning-project</span><span class="topic">llm</span><span class="topic">n8n</span><span class="topic">n8n-workflow</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2027-01-01 &middot; <span data-i18n="updated">Updated</span> 2027-01-01</div></div>
 </article></div>
 </section><section id="games" class="reveal">
-  <header class="sec-head"><h2><span class="num">04</span><span data-en="Games &amp; Entertainment" data-pt="Jogos e Entretenimento">Games &amp; Entertainment</span></h2><p data-en="MMORPG respawn trackers, retro arcade, sports sims, casino games and lottery tools." data-pt="Rastreadoras de respawn de MMORPG, arcade retrô, sims de futebol, jogos de cassino e ferramentas de loteria.">MMORPG respawn trackers, retro arcade, sports sims, casino games and lottery tools.</p><span class="count"><span data-count-sec="games">9</span> <span data-i18n="projects">projects</span></span></header>
-  <div class="grid"><article class="card" data-href="https://github.com/marceloasl99/Game-Respawn-Tracker" tabindex="0" role="link">
+  <header class="sec-head"><h2><span class="num">04</span><span data-en="Games &amp; Entertainment" data-pt="Jogos e Entretenimento">Games &amp; Entertainment</span></h2><p data-en="MMORPG respawn trackers, retro arcade, sports sims, casino games and lottery tools." data-pt="Rastreadoras de respawn de MMORPG, arcade retrô, sims de futebol, jogos de cassino e ferramentas de loteria.">MMORPG respawn trackers, retro arcade, sports sims, casino games and lottery tools.</p><span class="count"><span data-count-sec="games">10</span> <span data-i18n="projects">projects</span></span></header>
+  <div class="grid"><article class="card" data-href="https://github.com/marceloasl99/casino" tabindex="0" role="link">
+  <div class="card-top"><h3><a href="https://github.com/marceloasl99/casino">casino</a></h3><div class="badges"></div></div>
+  <p data-en="Self-hosted online casino: 6 games and 16 tables, demo and real Nano (XNO) balances, house-bank reserves, own crypto cashier and bilingual admin panels." data-pt="Cassino online autohospedado: 6 jogos e 16 mesas, saldos demo e real em Nano (XNO), banca do cassino com reservas, caixa crypto próprio e painéis admin bilíngues.">Self-hosted online casino: 6 games and 16 tables, demo and real Nano (XNO) balances, house-bank reserves, own crypto cashier and bilingual admin panels.</p>
+  <footer><span class="lang"><i style="background:#3178c6"></i>TypeScript</span><span class="stars">&#9733; 1</span></footer>
+  <div class="more"><div class="more-row"><span class="topic">casino</span><span class="topic">cryptocurrency</span><span class="topic">gaming</span><span class="topic">nano</span><span class="topic">nextjs</span><span class="topic">self-hosted</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-11-19 &middot; <span data-i18n="updated">Updated</span> 2027-01-01</div></div>
+</article><article class="card" data-href="https://github.com/marceloasl99/Game-Respawn-Tracker" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/Game-Respawn-Tracker">Game-Respawn-Tracker</a></h3><div class="badges"></div></div>
   <p data-en="Modern web application to manage boss, loot chest, and event respawn timers for online MMORPGs with real-time countdowns and logs." data-pt="Aplicação web moderna para gerenciar temporizadores de respawn de chefes, baús de loot e eventos de MMORPGs online, com contagem regressiva em tempo real e logs.">Modern web application to manage boss, loot chest, and event respawn timers for online MMORPGs with real-time countdowns and logs.</p>
   <footer><span class="lang"><i style="background:#f1e05a"></i>JavaScript</span><span class="stars">&#9733; 3</span></footer>
