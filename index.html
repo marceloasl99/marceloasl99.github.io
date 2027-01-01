@@ -70,8 +70,9 @@ a { color:var(--accent); }
 
 header.hero { padding:34px 0 22px; }
 .hero-grid { display:grid; grid-template-columns:auto 1fr; gap:44px; align-items:center; max-width:960px; margin:0 auto; }
-.avatar { width:96px; height:96px; border-radius:50%; border:1px solid var(--border); box-shadow:0 8px 28px rgba(0,0,0,.35); display:block; }
-h1 { font-size:clamp(1.6rem,3vw,2.1rem); font-weight:600; letter-spacing:-.01em; }
+.hero-id { display:flex; align-items:center; gap:28px; }
+.avatar { width:288px; height:288px; border-radius:50%; border:1px solid var(--border); box-shadow:0 8px 28px rgba(0,0,0,.35); display:block; flex-shrink:0; object-fit:cover; }
+.hero-id h1 { margin:0; font-size:clamp(1.6rem,3vw,2.1rem); font-weight:600; letter-spacing:-.01em; }
 h1 .grad { background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
 .role { display:inline-block; margin-top:10px; padding:5px 16px; border-radius:999px; border:1px solid var(--border); background:var(--card); color:var(--muted); font-size:.8rem; font-weight:500; letter-spacing:.04em; }
 .role b { color:var(--accent); font-weight:600; }
@@ -157,6 +158,8 @@ section { margin:38px 0; }
 }
 @media (max-width:720px) {
   .hero-grid { grid-template-columns:1fr; gap:24px; text-align:center; }
+  .hero-id { flex-direction:column; gap:18px; }
+  .avatar { width:180px; height:180px; }
   .stats, .cta { justify-content:center; }
   .tagline { margin:0 auto 18px; }
 }
@@ -217,6 +220,14 @@ footer.site { border-top:1px solid var(--border); margin-top:52px; background:li
   </li>
 </ul></div></nav>
 <main class="wrap">
+<!--
+  PROJETOS EXCLUÍDOS DESTA PÁGINA (não recolocar sem pedido explícito):
+  - repos dio-* e deteccao-anomalias-transacoes (projetos de curso DIO)
+  - marceloasl99 (repositório especial de profile README)
+  - marceloasl99.github.io (este próprio site)
+  - forks não listados, salvo pedido
+-->
+
 <section id="ot" class="reveal">
   <header class="sec-head"><h2><span class="num">01</span><span data-en="IT/OT, Networks &amp; Infrastructure" data-pt="IT/OT, Redes e Infraestrutura">IT/OT, Networks &amp; Infrastructure</span></h2><p data-en="Scanners, Cisco/FortiGate collectors, SCADA and PowerShell utilities for industrial networks." data-pt="Scanners, coletores Cisco/FortiGate, SCADA e utilitários PowerShell para redes industriais.">Scanners, Cisco/FortiGate collectors, SCADA and PowerShell utilities for industrial networks.</p><span class="count"><span data-count-sec="ot">10</span> <span data-i18n="projects">projects</span></span></header>
   <div class="grid"><article class="card" data-href="https://github.com/marceloasl99/cisco-c9200-ot-investigation-collector" tabindex="0" role="link">
@@ -407,7 +418,7 @@ footer.site { border-top:1px solid var(--border); margin-top:52px; background:li
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/PsiqueOS">PsiqueOS</a></h3><div class="badges"></div></div>
   <p>Gestão para consultório de psicanálise: agenda, pacientes, prontuário com IA, planos de tratamento, financeiro e fiscal (recibos/NFS-e). Django + Docker, acesso via VPN.</p>
   <footer><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="stars">&#9733; 3</span></footer>
-  <div class="more"><div class="more-row"><span class="topic">psychoanalysis</span><span class="topic">clinic-management</span><span class="topic">django</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-12-23 &middot; <span data-i18n="updated">Updated</span> 2026-12-23</div></div>
+  <div class="more"><div class="more-row"></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-12-23 &middot; <span data-i18n="updated">Updated</span> 2026-12-23</div></div>
 </article><article class="card" data-href="https://github.com/marceloasl99/radar-imoveis" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/radar-imoveis">radar-imoveis</a></h3><div class="badges"></div></div>
   <p>Real estate data pipeline and opportunity scoring engine for scraping, cleaning, deduplicating, and analyzing property listings in Sao Paulo.</p>
@@ -425,7 +436,7 @@ footer.site { border-top:1px solid var(--border); margin-top:52px; background:li
   <div class="more"><div class="more-row"></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-12-15 &middot; <span data-i18n="updated">Updated</span> 2026-12-23</div></div>
 </article><article class="card" data-href="https://github.com/marceloasl99/AcupunctureOS" tabindex="0" role="link">
   <div class="card-top"><h3><a href="https://github.com/marceloasl99/AcupunctureOS">AcupunctureOS</a></h3><div class="badges"></div></div>
-  <p>Gestão para consultório de acupuntura: agenda, pacientes, prontuário com IA, planos de tratamento, financeiro, fiscal (recibos/NFS-e). Django + Docker, acesso via VPN.</p>
+  <p>Gestão para consultório de acupuntura: agenda, pacientes, prontuário com IA, planos de tratamento, financeiro, fiscal (recibos/NFS-e). D    jango + Docker, acesso via VPN.</p>
   <footer><span class="lang"><i style="background:#3572A5"></i>Python</span><span class="stars">&#9733; 3</span></footer>
   <div class="more"><div class="more-row"><span class="topic">acupuncture</span><span class="topic">clinic-management</span><span class="topic">django</span></div><div class="more-meta"><span data-i18n="created">Created</span> 2026-12-19 &middot; <span data-i18n="updated">Updated</span> 2026-12-23</div></div>
 </article></div>
@@ -465,7 +476,7 @@ footer.site { border-top:1px solid var(--border); margin-top:52px; background:li
       <div>
         <h4 data-i18n="footLocation">Location</h4>
         <div class="loc-item"><span class="ico">&#128205;</span><div><strong data-i18n="footBased">Based in</strong><br><span data-en="São Paulo, SP — Brazil" data-pt="São Paulo, SP — Brasil">São Paulo, SP — Brazil</span><br><span class="loc-sub">UTC&#8722;03:00</span></div></div>
-        <div class="loc-item"><span class="ico">&#127467;&#127482;</span><div><span class="flags">&#127463;&#127482; &#127470;&#127481; &#127467;&#127482;</span></div></div>
+        <div class="loc-item"><span class="ico">&#127467;&#127482;</span><div><span class="flags">&#127463;&#127479; &#127470;&#127481; &#127466;&#127482;</span></div></div>
       </div>
       <div>
         <h4 data-i18n="footContact">Contact</h4>
